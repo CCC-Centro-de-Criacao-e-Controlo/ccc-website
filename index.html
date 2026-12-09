@@ -181,19 +181,44 @@
       color: var(--neon);
     }
 
-    /* Hero com imagem grande de fundo configurável via assets/fundo-ccc.jpg */
-    .hero-section {
-      position: relative;
-      min-height: 78vh;
-      display: flex;
-      align-items: center;
-      background:
-        radial-gradient(circle at 75% 42%, rgba(0, 229, 255, 0.14), transparent 45%),
-        linear-gradient(90deg, rgba(4, 7, 14, 0.94) 0%, rgba(9, 18, 36, 0.76) 55%, rgba(4, 7, 14, 0.88) 100%),
-        var(--bg-navy);
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-    }
+    
+/* HERO — Identidade visual de Moçambique */
+.hero-section {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 7, 16, 0.90) 0%,
+      rgba(3, 10, 24, 0.68) 48%,
+      rgba(3, 7, 16, 0.35) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(3, 7, 16, 0.65),
+      transparent 65%
+    ),
+    url("assets/fundo-maputo-katembe.jpg") center 48% / cover no-repeat;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 75% 45%,
+    rgba(0, 180, 255, 0.12),
+    transparent 48%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
 
     .hero-photo {
       position: absolute;
