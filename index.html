@@ -1,14 +1,1459 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CCC - Centro de Criação e Controlo. Inovação com drones para o futuro de Moçambique.">
-  <title>CCC | Centro de Criação e Controlo</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCC — Centro de Criação e Controlo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #04070e;
+      --bg-navy: #091224;
+      --bg-panel: rgba(11, 22, 43, 0.82);
+      --electric: #007bff;
+      --neon: #00e5ff;
+      --ice: #7dd3fc;
+      --gold: #fbbf24;
+      --white: #f8fafc;
+      --muted: #94a3b8;
+      --line: rgba(125, 211, 252, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-void);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .hud-font {
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Efeito de luz que segue o rato no desktop */
+    .cursor-glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.09) 0%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    @media (hover: none) {
+      .cursor-glow { display: none; }
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(4, 7, 14, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--neon);
+      display: grid;
+      place-items: center;
+      background: rgba(0, 229, 255, 0.06);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.25);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      animation: logoPulse 4s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand:hover .logo-box {
+      transform: scale(1.07) rotate(-3deg);
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.55);
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(0, 229, 255, 0.22); }
+      50% { box-shadow: 0 0 24px rgba(0, 229, 255, 0.48); }
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.82rem;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--ice);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--neon);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-electric {
+      background: var(--electric);
+      color: var(--white);
+      box-shadow: 0 0 18px rgba(0, 123, 255, 0.38);
+    }
+
+    .btn-electric:hover {
+      background: #1b88ff;
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.48);
+    }
+
+    .btn-ghost {
+      background: rgba(10, 19, 38, 0.72);
+      border-color: var(--line);
+      color: var(--white);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+    }
+
+    /* Hero com imagem grande de fundo configurável via assets/fundo-ccc.jpg */
+    .hero-section {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 75% 42%, rgba(0, 229, 255, 0.14), transparent 45%),
+        linear-gradient(90deg, rgba(4, 7, 14, 0.94) 0%, rgba(9, 18, 36, 0.76) 55%, rgba(4, 7, 14, 0.88) 100%),
+        var(--bg-navy);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--neon);
+      background: rgba(0, 229, 255, 0.09);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-inner h1 {
+      font-size: clamp(2.3rem, 4.6vw, 3.8rem);
+      line-height: 1.05;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero-inner p {
+      color: #cbd5e1;
+      max-width: 620px;
+      font-size: 0.98rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .photo-placeholder {
+      border: 1px dashed rgba(125, 211, 252, 0.42);
+      border-radius: 10px;
+      padding: 1.1rem;
+      text-align: center;
+      color: var(--ice);
+      font-size: 0.83rem;
+      background: rgba(4, 7, 14, 0.55);
+      margin-bottom: 0.85rem;
+      overflow: hidden;
+    }
+
+    .photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .partner-logo-box {
+      height: 110px;
+      border: 1px dashed rgba(125, 211, 252, 0.45);
+      border-radius: 10px;
+      background: rgba(4, 7, 14, 0.6);
+      display: grid;
+      place-items: center;
+      padding: 0.75rem;
+      margin-bottom: 0.9rem;
+      overflow: hidden;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ice);
+    }
+
+    .partner-logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Secções */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .sec-title {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--neon);
+      margin-bottom: 0.35rem;
+    }
+
+    .sec-heading {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+
+    /* Cartões com brilho interativo que segue o rato */
+    .card {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.35rem;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 229, 255, 0.13), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--neon);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .founder-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+
+    .cert-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--neon);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      margin-bottom: 0.55rem;
+    }
+
+    .rank-tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--neon);
+      margin-bottom: 0.3rem;
+    }
+
+    .leader-card {
+      border: 1.5px solid var(--neon);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.16);
+    }
+
+    /* Árvore Top 5 dentro do modal */
+    .tree-tier {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .tree-node {
+      min-width: 185px;
+      flex: 1;
+      max-width: 240px;
+      background: rgba(4, 7, 14, 0.75);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .tree-node.top-1 {
+      border-color: var(--neon);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.2);
+    }
+
+    /* Vídeos YouTube */
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #02050c;
+      margin-bottom: 0.75rem;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Redes Sociais */
+    .social-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .social-chip {
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(10, 19, 38, 0.85);
+      color: var(--ice);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .social-chip:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+    }
+
+    /* Modais */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 12, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+
+    .backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 640px;
+      background: var(--bg-navy);
+      border: 1px solid var(--neon);
+      border-radius: 14px;
+      padding: 1.65rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-hero-photo {
+      width: 100%;
+      height: 210px;
+      border-radius: 10px;
+      border: 1px dashed rgba(125, 211, 252, 0.45);
+      background: rgba(4, 7, 14, 0.65);
+      display: grid;
+      place-items: center;
+      margin: 0.9rem 0 1rem;
+      overflow: hidden;
+      text-align: center;
+      color: var(--ice);
+      font-size: 0.85rem;
+    }
+
+    .modal-hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .info-list {
+      margin: 0.8rem 0 1.25rem;
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .info-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--ice);
+      margin-top: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.68rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg-void);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .msg {
+      margin-top: 0.9rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .msg.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .msg.ok {
+      display: block;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid var(--neon);
+      color: var(--white);
+    }
+
+    /* Gatolas AI */
+    .gatolas-fab {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 150;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--bg-navy);
+      border: 1.5px solid var(--neon);
+      color: var(--neon);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+      overflow: hidden;
+    }
+
+    .gatolas-fab img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gatolas-panel {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 5.2rem;
+      z-index: 150;
+      width: 340px;
+      max-width: calc(100vw - 2.5rem);
+      background: var(--bg-navy);
+      border: 1px solid var(--neon);
+      border-radius: 14px;
+      overflow: hidden;
+      display: none;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .gatolas-panel.open {
+      display: block;
+    }
+
+    .gatolas-head {
+      padding: 0.85rem 1rem;
+      background: rgba(0, 123, 255, 0.16);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .gatolas-avatar-slot {
+      padding: 0.5rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(4, 7, 14, 0.45);
+      font-size: 0.78rem;
+      color: var(--ice);
+      text-align: center;
+    }
+
+    .gatolas-avatar-slot img {
+      max-height: 64px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .gatolas-log {
+      padding: 0.9rem;
+      height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .bubble {
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      max-width: 90%;
+    }
+
+    .bubble.bot {
+      background: rgba(125, 211, 252, 0.12);
+      border: 1px solid var(--line);
+      align-self: flex-start;
+    }
+
+    .bubble.user {
+      background: var(--electric);
+      color: var(--white);
+      align-self: flex-end;
+    }
+
+    .gatolas-form {
+      display: flex;
+      border-top: 1px solid var(--line);
+    }
+
+    .gatolas-form input {
+      border: none;
+      border-radius: 0;
+      flex: 1;
+    }
+
+    .gatolas-form button {
+      border: none;
+      background: var(--electric);
+      color: var(--white);
+      padding: 0 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .hero-inner, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      nav { display: none; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <h1>CCC — Centro de Criação e Controlo</h1>
-  <p>Inovação com drones para o futuro de Moçambique.</p>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#inicio" class="brand">
+        <div class="logo-box">
+          <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+            <path d="M9 11L15 17M27 11L21 17M9 25L15 19M27 25L21 19" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="3.8" stroke="#00e5ff" stroke-width="2"/>
+          </svg>
+        </div>
+        <span class="brand-title">CCC<br>Centro de Criação e Controlo</span>
+      </a>
+
+      <nav>
+        <a href="#sobre">Sobre Nós</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#pilotos">Pilotos</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#fotos">Fotos</a>
+        <a href="#parcerias">Parcerias</a>
+      </nav>
+
+      <button class="btn btn-electric" onclick="openCertModal()">Solicitar Competição</button>
+    </div>
+  </header>
+
+  <!-- HERO (imagem grande de fundo via assets/fundo-ccc.jpg) -->
+  <section id="inicio" class="hero-section">
+    <div class="hero-photo">
+      <img id="heroBgImg" src="assets/fundo-ccc.jpg" alt="Fundo CCC" onerror="this.style.display='none'" />
+    </div>
+
+    <div class="hero-inner">
+      <div>
+        <span class="badge">Moçambique • Educação, Pilotagem & Inovação</span>
+        <h1>Inovação com drones para o futuro de Moçambique.</h1>
+        <p>
+          A CCC — Centro de Criação e Controlo é uma iniciativa dedicada ao desenvolvimento da tecnologia
+          de drones FPV, criatividade e inovação através da educação, pilotagem e produção de conteúdo.
+        </p>
+        <div class="hero-cta">
+          <a href="#cursos" class="btn btn-electric">Ver Cursos</a>
+          <button class="btn btn-ghost" onclick="openCertModal()">Solicitar Competição</button>
+        </div>
+
+        <div class="social-row" style="margin-top:1.35rem;">
+          <a href="https://youtube.com/@cccclubededronesfpvmocambique?si=FzG79lJYC1VwGLMw" class="social-chip" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.tiktok.com/@ccc.clube.de.dron?is_from_webapp=1&sender_device=pc" class="social-chip" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://web.facebook.com/profile.php?id=61590607066701" class="social-chip" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo-placeholder" style="height:210px; display:grid; place-items:center;">
+          <span>[ Foto de Destaque: <code>assets/drone-destaque.jpg</code> ]</span>
+        </div>
+        <p style="margin-bottom:0; font-size:0.85rem; color:var(--ice);">
+          Espaço reservado para a tua fotografia personalizada no repositório GitHub (<code>assets/</code>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE NÓS -->
+  <section id="sobre" class="container">
+    <div class="sec-title">Institucional</div>
+    <h2 class="sec-heading">Sobre o Centro de Criação e Controlo</h2>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>Sobre o Centro de Criação e Controlo</h3>
+        <p>
+          A CCC — Centro de Criação e Controlo é uma iniciativa dedicada ao desenvolvimento da tecnologia
+          de drones FPV, criatividade e inovação através da educação, pilotagem e produção de conteúdo.
+        </p>
+        <p>
+          A CCC atua como um espaço de aprendizagem e desenvolvimento tecnológico, promovendo atividades
+          relacionadas à construção, pilotagem e utilização de drones FPV em contextos educacionais, criativos e tecnológicos.
+        </p>
+        <p>
+          Além das atividades práticas, a CCC também realiza demonstrações, palestras e projetos com jovens e
+          estudantes, incentivando o interesse pela tecnologia, criatividade e novas áreas da aviação moderna.
+        </p>
+        <p style="margin-bottom:0;">
+          O projeto é liderado por Cleiton Michaque, conhecido como “Drone Man”, pioneiro no ensino e
+          desenvolvimento de drones FPV em Moçambique.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="founder-badge">FUNDADOR DA CCC</span>
+        <h3>Fundador da CCC</h3>
+        <div class="photo-placeholder" style="height:150px; display:grid; place-items:center;">
+          <span>[ Foto do Fundador: <code>assets/cleiton-michaque.jpg</code> ]</span>
+        </div>
+        <p>
+          Cleiton Michaque, também conhecido como “Drone Man”, é o fundador da CCC — Centro de Criação e Controlo
+          e um dos pioneiros no desenvolvimento e ensino de drones FPV em Moçambique.
+        </p>
+        <p>
+          Atuando nas áreas de tecnologia, pilotagem FPV, criação de conteúdo e educação, Cleiton tem participado
+          em projetos, demonstrações e atividades voltadas ao crescimento da cultura FPV e inovação tecnológica.
+        </p>
+        <p style="margin-bottom:0;">
+          Através da CCC, busca inspirar jovens e estudantes a explorarem novas áreas da tecnologia, criatividade e aviação moderna.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CURSOS & FORMAÇÃO PRÁTICA -->
+  <section id="cursos" class="container">
+    <div class="sec-title">Capacitação</div>
+    <h2 class="sec-heading">Cursos & Formação Prática</h2>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="photo-placeholder" style="height:140px; display:grid; place-items:center;">
+          <span>[ Foto: <code>assets/curso-pilotagem.jpg</code> ]</span>
+        </div>
+        <h3>Pilotagem de Drones</h3>
+        <p>Aprendizagem prática, segurança de voo e controlo progressivo em ambientes orientados.</p>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="openCourseModal(
+            'Pilotagem de Drones',
+            'Formação focada em controlo seguro, noções essenciais de voo, planeamento e prática supervisionada para iniciantes, estudantes e criadores.',
+            'assets/curso-pilotagem.jpg',
+            [
+              'Introdução prática ao voo e segurança operacional',
+              'Controlo de movimentos, estabilidade e orientação espacial',
+              'Exercícios práticos acompanhados e avaliação de progresso'
+            ]
+          )">Saber mais</button>
+          <button class="btn btn-electric" onclick="openRequestModal('Curso: Pilotagem de Drones')">Pedir informações</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo-placeholder" style="height:140px; display:grid; place-items:center;">
+          <span>[ Foto: <code>assets/curso-fpv.jpg</code> ]</span>
+        </div>
+        <h3>Formação FPV</h3>
+        <p>Treino em simulador, resposta de comandos e prática em circuitos e cenários criativos.</p>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="openCourseModal(
+            'Formação FPV',
+            'Módulo prático de treino em simulador e voo em primeira pessoa, trabalhando precisão, coordenação, segurança e preparação para provas.',
+            'assets/curso-fpv.jpg',
+            [
+              'Treino progressivo em simulador de voo',
+              'Leitura de comandos, precisão e controlo de trajetória',
+              'Prática em pista e cenários criativos/desportivos'
+            ]
+          )">Saber mais</button>
+          <button class="btn btn-electric" onclick="openRequestModal('Curso: Formação FPV')">Pedir informações</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo-placeholder" style="height:140px; display:grid; place-items:center;">
+          <span>[ Foto: <code>assets/curso-construcao.jpg</code> ]</span>
+        </div>
+        <h3>Construção & Manutenção</h3>
+        <p>Montagem, soldadura, calibração e revisão técnica de equipamentos.</p>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="openCourseModal(
+            'Construção & Manutenção',
+            'Formação técnica em montagem de estruturas, ligações eletrónicas, baterias, testes de bancada e manutenção preventiva.',
+            'assets/curso-construcao.jpg',
+            [
+              'Montagem de chassis, motores, controladores e periféricos',
+              'Boas práticas de soldadura, cablagem e segurança com baterias',
+              'Verificação técnica, testes de bancada e manutenção preventiva'
+            ]
+          )">Saber mais</button>
+          <button class="btn btn-electric" onclick="openRequestModal('Curso: Construção & Manutenção')">Pedir informações</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PILOTOS CERTIFICADOS & RANKING -->
+  <section id="pilotos" class="container">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+      <div>
+        <div class="sec-title">Pilotos Certificados & Classificação</div>
+        <h2 class="sec-heading" style="margin-bottom:0;">Ranking da CCC</h2>
+      </div>
+      <button class="btn btn-electric" onclick="openRankingModal()">Abrir Árvore do Ranking</button>
+    </div>
+
+    <div class="grid-3">
+      <article class="card leader-card">
+        <div class="rank-tag">#1 LUGAR</div>
+        <div class="cert-pill">PILOTO CERTIFICADO</div>
+        <div class="photo-placeholder" style="height:145px; display:grid; place-items:center;">
+          <span>[ Foto: <code>assets/afro11.jpg</code> ]</span>
+        </div>
+        <h3>Afro11</h3>
+        <p>Bernardo Garrido • TikTok: @bernarrd02</p>
+        <div class="social-row">
+          <a href="https://www.tiktok.com/@ccc.clube.de.dron?is_from_webapp=1&sender_device=pc" class="social-chip" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="rank-tag">#2 LUGAR</div>
+        <div class="cert-pill">PILOTO CERTIFICADO</div>
+        <div class="photo-placeholder" style="height:145px; display:grid; place-items:center;">
+          <span>[ Foto: <code>assets/somedudefpv.jpg</code> ]</span>
+        </div>
+        <h3>SomedudeFPV</h3>
+        <p>Hassan Lukman • YouTube e TikTok: Somedudefpv</p>
+        <div class="social-row">
+          <a href="https://youtube.com/@cccclubededronesfpvmocambique?si=FzG79lJYC1VwGLMw" class="social-chip" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.tiktok.com/@ccc.clube.de.dron?is_from_webapp=1&sender_device=pc" class="social-chip" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="rank-tag">#3 LUGAR</div>
+        <div class="cert-pill">PILOTO CERTIFICADO</div>
+        <div class="photo-placeholder" style="height:145px; display:grid; place-items:center;">
+          <span>[ Foto: <code>assets/vyrox.jpg</code> ]</span>
+        </div>
+        <h3>VYROX</h3>
+        <p>Afonso Pascoal • flyguy (@flyguy_07)</p>
+        <div class="social-row">
+          <a href="https://www.tiktok.com/@ccc.clube.de.dron?is_from_webapp=1&sender_device=pc" class="social-chip" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VÍDEOS DO YOUTUBE -->
+  <section id="videos" class="container">
+    <div class="sec-title">Canal Oficial</div>
+    <h2 class="sec-heading">Vídeos no YouTube</h2>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/fi3HnHmtrL8" title="Demonstração FPV CCC" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <h3>Demonstração FPV CCC</h3>
+        <p>Voos, eventos e projetos educativos realizados pela equipa CCC em Moçambique.</p>
+      </article>
+
+      <article class="card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/YjIMEaUpuBM" title="Vídeo CCC 2" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <h3>[ Título do Vídeo 2 ]</h3>
+        <p>[ Descrição do vídeo 2 ]</p>
+      </article>
+
+      <article class="card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/abt_a2P6g9g" title="Construção & Testes" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <h3>Construção & Testes</h3>
+        <p>Desenvolvimento técnico, montagem e testes de drones.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOTOS -->
+  <section id="fotos" class="container">
+    <div class="sec-title">Galeria</div>
+    <h2 class="sec-heading">Fotos da CCC</h2>
+    <div class="grid-4">
+      <div class="card">
+        <div class="photo-placeholder" style="height:150px; margin-bottom:0; display:grid; place-items:center;">
+          <span>[ Foto 1: <code>assets/foto-1.jpg</code> ]</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="photo-placeholder" style="height:150px; margin-bottom:0; display:grid; place-items:center;">
+          <span>[ Foto 2: <code>assets/foto-2.jpg</code> ]</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="photo-placeholder" style="height:150px; margin-bottom:0; display:grid; place-items:center;">
+          <span>[ Foto 3: <code>assets/foto-3.jpg</code> ]</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="photo-placeholder" style="height:150px; margin-bottom:0; display:grid; place-items:center;">
+          <span>[ Foto 4: <code>assets/foto-4.jpg</code> ]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCERIAS (com espaço próprio para logótipo de cada parceria) -->
+  <section id="parcerias" class="container">
+    <div class="sec-title">Ecossistema</div>
+    <h2 class="sec-heading">Parcerias</h2>
+
+    <div class="grid-4">
+      <article class="card">
+        <div class="partner-logo-box">
+          <img src="assets/logo-ccc-express.png" alt="Logo CCC Express Delivery" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span>[ Logo: <code>assets/logo-ccc-express.png</code> ]</span>
+        </div>
+        <h3>CCC Express Delivery</h3>
+        <p>Unidade do ecossistema empresarial da CCC voltada para entregas e logística com identidade própria.</p>
+        <button class="btn btn-ghost" onclick="openRequestModal('Parceria / Serviço: CCC Express Delivery')">Solicitar</button>
+      </article>
+
+      <article class="card">
+        <div class="partner-logo-box">
+          <img src="assets/logo-helena-eventos.png" alt="Logo Helena Eventos" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span>[ Logo: <code>assets/logo-helena-eventos.png</code> ]</span>
+        </div>
+        <h3>Helena Eventos</h3>
+        <p>Empresa de cobertura, organização e ornamentação de eventos.</p>
+        <button class="btn btn-ghost" onclick="openRequestModal('Parceria / Serviço: Helena Eventos')">Solicitar</button>
+      </article>
+
+      <article class="card">
+        <div class="partner-logo-box">
+          <img src="assets/logo-gis-monitoring.png" alt="Logo GIS Monitoring" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span>[ Logo: <code>assets/logo-gis-monitoring.png</code> ]</span>
+        </div>
+        <h3>GIS Monitoring</h3>
+        <p>Parceria em monitorização, mapeamento e soluções geoespaciais.</p>
+        <button class="btn btn-ghost" onclick="openRequestModal('Parceria / Serviço: GIS Monitoring')">Solicitar</button>
+      </article>
+
+      <article class="card">
+        <div class="partner-logo-box">
+          <img src="assets/logo-skyview-aeroview.png" alt="Logo SkyView AeroView" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span>[ Logo: <code>assets/logo-skyview-aeroview.png</code> ]</span>
+        </div>
+        <h3>SkyView AeroView</h3>
+        <p>Parceria em operações aéreas e captação cinematográfica.</p>
+        <button class="btn btn-ghost" onclick="openRequestModal('Parceria / Serviço: SkyView AeroView')">Solicitar</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p style="color:var(--white); font-weight:600; margin-bottom:0.35rem;">
+      CCC — Centro de Criação e Controlo • Moçambique
+    </p>
+    <p style="margin-bottom:0.85rem;">
+      Email: <a href="mailto:cccclubededronesfpvmocambique@gmail.com" style="color:var(--neon);">cccclubededronesfpvmocambique@gmail.com</a>
+    </p>
+    <div class="social-row" style="justify-content:center;">
+      <a href="https://youtube.com/@cccclubededronesfpvmocambique?si=FzG79lJYC1VwGLMw" class="social-chip" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@ccc.clube.de.dron?is_from_webapp=1&sender_device=pc" class="social-chip" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://web.facebook.com/profile.php?id=61590607066701" class="social-chip" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </footer>
+
+  <!-- MODAL GRANDE DE CURSO / DETALHES (COM FOTO E CONTEÚDO COMPLETO) -->
+  <div class="backdrop" id="courseModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="courseModalTitle">Curso</h3>
+        <button onclick="closeCourseModal()" style="background:none;border:none;color:#94a3b8;font-size:1.4rem;cursor:pointer;">&times;</button>
+      </div>
+
+      <div class="modal-hero-photo">
+        <img id="courseModalImg" src="" alt="Imagem do curso" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span id="courseModalImgFallback">[ Foto do Curso: <code id="courseModalImgPath"></code> ]</span>
+      </div>
+
+      <p id="courseModalDesc" style="color:#cbd5e1; font-size:0.95rem;"></p>
+      <ul class="info-list" id="courseModalTopics"></ul>
+
+      <div style="display:flex; gap:0.7rem; flex-wrap:wrap;">
+        <button id="courseRequestBtn" class="btn btn-electric" style="flex:1;">
+          Pedir informações / Solicitar
+        </button>
+        <button class="btn btn-ghost" onclick="closeCourseModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE SOLICITAÇÃO / PEDIDO DE INFORMAÇÕES (NOME, IDADE, PROVÍNCIA, O QUE QUER -> EMAIL) -->
+  <div class="backdrop" id="requestModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Pedir Informações / Solicitar</h3>
+        <button onclick="closeRequestModal()" style="background:none;border:none;color:#94a3b8;font-size:1.4rem;cursor:pointer;">&times;</button>
+      </div>
+      <p style="color:var(--muted); font-size:0.85rem; margin-top:0.3rem;">
+        Preencha os seus dados. Ao clicar em <strong>Solicitar</strong>, será aberto o envio de e-mail para <strong>cccclubededronesfpvmocambique@gmail.com</strong>.
+      </p>
+
+      <form id="requestForm" onsubmit="sendRequestEmail(event)">
+        <label for="reqTopic">Assunto / Curso ou Serviço</label>
+        <input id="reqTopic" type="text" required />
+
+        <label for="reqName">Nome</label>
+        <input id="reqName" type="text" placeholder="Seu nome completo" required />
+
+        <div class="grid-2" style="gap:0.75rem;">
+          <div>
+            <label for="reqAge">Idade</label>
+            <input id="reqAge" type="number" min="8" max="99" placeholder="Ex.: 20" required />
+          </div>
+          <div>
+            <label for="reqProvince">Província</label>
+            <input id="reqProvince" type="text" placeholder="Ex.: Maputo" required />
+          </div>
+        </div>
+
+        <label for="reqMessage">O que pretende escrever / solicitar</label>
+        <textarea id="reqMessage" placeholder="Escreva aqui o que pretende saber ou solicitar..." required></textarea>
+
+        <button type="submit" class="btn btn-electric" style="width:100%; margin-top:1.1rem;">
+          Solicitar (Enviar por E-mail)
+        </button>
+      </form>
+
+      <div id="requestMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- MODAL GRANDE: ÁRVORE DO RANKING (TOP 5) & PILOTOS CERTIFICADOS -->
+  <div class="backdrop" id="rankingModal">
+    <div class="modal-box" style="max-width: 760px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3>Árvore do Ranking (Top 5) & Pilotos Certificados</h3>
+        <button onclick="closeRankingModal()" style="background:none;border:none;color:#94a3b8;font-size:1.4rem;cursor:pointer;">&times;</button>
+      </div>
+
+      <div class="tree-tier">
+        <div class="tree-node top-1">
+          <div class="rank-tag">#1</div>
+          <strong>Afro11</strong>
+          <p style="font-size:0.78rem; color:var(--muted); margin:0.25rem 0 0;">Bernardo Garrido • Certificado</p>
+        </div>
+      </div>
+
+      <div class="tree-tier">
+        <div class="tree-node">
+          <div class="rank-tag">#2</div>
+          <strong>SomedudeFPV</strong>
+          <p style="font-size:0.78rem; color:var(--muted); margin:0.25rem 0 0;">Hassan Lukman • Certificado</p>
+        </div>
+      </div>
+
+      <div class="tree-tier">
+        <div class="tree-node">
+          <div class="rank-tag">#3</div>
+          <strong>VYROX</strong>
+          <p style="font-size:0.78rem; color:var(--muted); margin:0.25rem 0 0;">Afonso Pascoal • Certificado</p>
+        </div>
+        <div class="tree-node">
+          <div class="rank-tag">#4</div>
+          <strong>Piloto 04</strong>
+          <p style="font-size:0.78rem; color:var(--muted); margin:0.25rem 0 0;">Vaga aberta / em atualização</p>
+        </div>
+        <div class="tree-node">
+          <div class="rank-tag">#5</div>
+          <strong>Piloto 05</strong>
+          <p style="font-size:0.78rem; color:var(--muted); margin:0.25rem 0 0;">Vaga aberta / em atualização</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem; background:rgba(4,7,14,0.65);">
+        <h4 style="margin-bottom:0.4rem; color:var(--neon);">Vídeos Recentes (CCC & Pilotos Certificados)</h4>
+        <p style="font-size:0.84rem; margin-bottom:0.5rem;">
+          Aqui entram os lançamentos mais recentes da CCC e dos canais dos pilotos certificados.
+        </p>
+        <a href="https://youtube.com/@cccclubededronesfpvmocambique?si=FzG79lJYC1VwGLMw" class="social-chip" target="_blank" rel="noopener">Abrir Canal no YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SOLICITAÇÃO DE COMPETIÇÃO + MODO CCC CLUBE CERTIFICADO -->
+  <div class="backdrop" id="certModal">
+    <div class="modal-box" style="max-width:540px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Solicitação de Competição</h3>
+        <button onclick="closeCertModal()" style="background:none;border:none;color:#94a3b8;font-size:1.4rem;cursor:pointer;">&times;</button>
+      </div>
+      <p style="color:var(--muted); font-size:0.85rem; margin-top:0.3rem;">
+        Informe o <strong>Nome do Piloto</strong> e o <strong>Código do Certificado</strong> para abrir a solicitação.
+      </p>
+
+      <form id="pilotCertForm" onsubmit="submitPilotCert(event)">
+        <label for="pName">Nome do Piloto</label>
+        <input id="pName" type="text" placeholder="Ex.: Bernardo Garrido ou Afro11" required />
+
+        <label for="pCode">Código do Certificado</label>
+        <input id="pCode" type="text" placeholder="Código do certificado" required />
+
+        <div id="certifiedArea" style="display:none; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--line);">
+          <label for="raceSelect">Solicitação de Competição</label>
+          <select id="raceSelect">
+            <option value="Circuito FPV CCC">Circuito FPV CCC</option>
+            <option value="Prova de Precisão CCC">Prova de Precisão CCC</option>
+          </select>
+
+          <div class="card" style="margin-top:0.85rem; padding:0.9rem; background:rgba(4,7,14,0.65);">
+            <strong style="color:var(--neon); font-size:0.85rem;">CCC CLUBE • ÁREA DO ALUNO CERTIFICADO</strong>
+            <p style="font-size:0.8rem; margin:0.35rem 0 0.5rem;">
+              Acesso liberado a conteúdos de corrida e acompanhamento de vídeos recentes lançados pela CCC e pelos canais de pilotos certificados.
+            </p>
+            <a href="https://youtube.com/@cccclubededronesfpvmocambique?si=FzG79lJYC1VwGLMw" target="_blank" rel="noopener" class="social-chip">Ver Vídeos Recentes</a>
+          </div>
+        </div>
+
+        <button id="certActionBtn" type="submit" class="btn btn-electric" style="width:100%; margin-top:1rem;">
+          Validar Certificado
+        </button>
+      </form>
+
+      <div id="certMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- GATOLAS AI -->
+  <button class="gatolas-fab" onclick="toggleGatolas()" aria-label="Abrir Gatolas">
+    <span id="gatolasFabLabel">AI</span>
+  </button>
+
+  <div class="gatolas-panel" id="gatolasPanel">
+    <div class="gatolas-head">
+      <span>GATOLAS</span>
+      <button onclick="toggleGatolas()" style="background:none;border:none;color:var(--white);font-size:1.2rem;cursor:pointer;">&times;</button>
+    </div>
+
+    <div class="gatolas-avatar-slot" id="gatolasAnimSlot">
+      [ Espaço para imagem animada do Gatolas: <code>assets/gatolas.gif</code> ]
+    </div>
+
+    <div class="gatolas-log" id="gatolasLog">
+      <div class="bubble bot">
+        Olá, seja bem-vindo! Sou o Gatolas, assistente do senhor Cleiton. De que ajuda precisa?
+      </div>
+    </div>
+
+    <form class="gatolas-form" onsubmit="sendGatolas(event)">
+      <input id="gatolasInput" type="text" placeholder="Pergunte sobre a CCC..." required />
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <script>
+    const CCC_EMAIL = "cccclubededronesfpvmocambique@gmail.com";
+
+    // Espaço reservado para a tua API do Gatolas
+    const GATOLAS_API_CONFIG = {
+      endpoint: "",
+      apiKey: ""
+    };
+
+    // Brilho que segue o rato no desktop
+    const glow = document.getElementById("cursorGlow");
+    document.addEventListener("mousemove", (e) => {
+      if (glow) {
+        glow.style.left = e.clientX + "px";
+        glow.style.top = e.clientY + "px";
+      }
+    });
+
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+        card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+      });
+    });
+
+    // Modal grande de Cursos com foto e tópicos
+    function openCourseModal(title, desc, imgPath, topics) {
+      document.getElementById("courseModalTitle").textContent = title;
+      document.getElementById("courseModalDesc").textContent = desc;
+      document.getElementById("courseModalImgPath").textContent = imgPath;
+
+      const imgEl = document.getElementById("courseModalImg");
+      const fallbackEl = document.getElementById("courseModalImgFallback");
+      imgEl.style.display = "block";
+      fallbackEl.style.display = "block";
+      imgEl.src = imgPath;
+      imgEl.onload = () => { fallbackEl.style.display = "none"; };
+
+      const listEl = document.getElementById("courseModalTopics");
+      listEl.innerHTML = topics.map(t => `<li>${t}</li>`).join("");
+
+      document.getElementById("courseRequestBtn").onclick = () => {
+        closeCourseModal();
+        openRequestModal("Curso: " + title);
+      };
+
+      document.getElementById("courseModal").classList.add("active");
+    }
+
+    function closeCourseModal() {
+      document.getElementById("courseModal").classList.remove("active");
+    }
+
+    // Modal de Pedido / Solicitação com Nome, Idade, Província e Mensagem -> E-mail
+    function openRequestModal(topicText) {
+      document.getElementById("reqTopic").value = topicText || "Solicitação / Informações CCC";
+      const msg = document.getElementById("requestMsg");
+      msg.className = "msg";
+      msg.textContent = "";
+      document.getElementById("requestModal").classList.add("active");
+    }
+
+    function closeRequestModal() {
+      document.getElementById("requestModal").classList.remove("active");
+    }
+
+    function sendRequestEmail(e) {
+      e.preventDefault();
+      const topic = document.getElementById("reqTopic").value.trim();
+      const name = document.getElementById("reqName").value.trim();
+      const age = document.getElementById("reqAge").value.trim();
+      const province = document.getElementById("reqProvince").value.trim();
+      const message = document.getElementById("reqMessage").value.trim();
+
+      const subject = encodeURIComponent(`[CCC] ${topic} — ${name}`);
+      const body = encodeURIComponent(
+        `Assunto: ${topic}\n` +
+        `Nome: ${name}\n` +
+        `Idade: ${age}\n` +
+        `Província: ${province}\n\n` +
+        `Pedido / Mensagem:\n${message}`
+      );
+
+      const mailtoUrl = `mailto:${CCC_EMAIL}?subject=${subject}&body=${body}`;
+      window.location.href = mailtoUrl;
+
+      const msg = document.getElementById("requestMsg");
+      msg.className = "msg ok";
+      msg.innerHTML = `A abrir o seu aplicativo de e-mail para <strong>${CCC_EMAIL}</strong>. Se não abrir automaticamente, <a href="${mailtoUrl}" style="color:var(--neon);">clique aqui</a>.`;
+    }
+
+    function openRankingModal() {
+      document.getElementById("rankingModal").classList.add("active");
+    }
+
+    function closeRankingModal() {
+      document.getElementById("rankingModal").classList.remove("active");
+    }
+
+    // Validação interna para solicitação de competição
+    const CERTIFICADOS_CCC = [
+      { nomes: ["afro11", "bernardo garrido"], codigo: "CCC-EPM-2026-002" },
+      { nomes: ["somedudefpv", "hassan lukman"], codigo: "CCC-EPM-2026-005" },
+      { nomes: ["vyrox", "afonso pascoal", "flyguy"], codigo: "CCC-EPM-2026-000" }
+    ];
+
+    let certValidado = false;
+
+    function openCertModal() {
+      document.getElementById("certModal").classList.add("active");
+    }
+
+    function closeCertModal() {
+      document.getElementById("certModal").classList.remove("active");
+      certValidado = false;
+      document.getElementById("pilotCertForm").reset();
+      document.getElementById("certifiedArea").style.display = "none";
+      document.getElementById("certActionBtn").textContent = "Validar Certificado";
+      const m = document.getElementById("certMsg");
+      m.className = "msg";
+      m.textContent = "";
+    }
+
+    function submitPilotCert(e) {
+      e.preventDefault();
+      const nome = document.getElementById("pName").value.trim().toLowerCase();
+      const codigo = document.getElementById("pCode").value.trim().toUpperCase();
+      const msg = document.getElementById("certMsg");
+
+      if (!certValidado) {
+        const valido = CERTIFICADOS_CCC.some(
+          (item) => item.codigo === codigo && item.nomes.includes(nome)
+        );
+
+        if (valido) {
+          certValidado = true;
+          document.getElementById("certifiedArea").style.display = "block";
+          document.getElementById("certActionBtn").textContent = "Enviar Solicitação de Competição";
+          msg.className = "msg ok";
+          msg.textContent = "Certificado confirmado! Agora podes solicitar competição e aceder à área do piloto certificado.";
+        } else {
+          msg.className = "msg err";
+          msg.textContent = "Nome ou código de certificado não encontrado na lista de certificados.";
+        }
+        return;
+      }
+
+      const prova = document.getElementById("raceSelect").value;
+      msg.className = "msg ok";
+      msg.textContent = `Solicitação preparada para "${prova}".`;
+    }
+
+    function toggleGatolas() {
+      document.getElementById("gatolasPanel").classList.toggle("open");
+    }
+
+    function sendGatolas(e) {
+      e.preventDefault();
+      const input = document.getElementById("gatolasInput");
+      const texto = input.value.trim();
+      if (!texto) return;
+
+      const log = document.getElementById("gatolasLog");
+      log.innerHTML += `<div class="bubble user">${texto}</div>`;
+
+      const lower = texto.toLowerCase();
+      let resposta = "Posso ajudar com informações sobre a CCC, cursos, pilotos certificados, vídeos e parcerias.";
+
+      if (lower.includes("pessoal") || lower.includes("privado") || lower.includes("idade") || lower.includes("morada") || lower.includes("telefone")) {
+        resposta = "Informação restrita.";
+      } else if (lower.includes("contactar") || lower.includes("contato") || lower.includes("cleiton")) {
+        resposta = `Para falar com Cleiton Michaque, envie um e-mail para ${CCC_EMAIL} e solicite contacto com o diretor e fundador.`;
+      }
+
+      log.innerHTML += `<div class="bubble bot">${resposta}</div>`;
+      log.scrollTop = log.scrollHeight;
+      input.value = "";
+    }
+  </script>
 </body>
 </html>
