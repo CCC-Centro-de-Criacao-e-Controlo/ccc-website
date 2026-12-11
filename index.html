@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#04070e;--navy:#091224;--panel:rgba(11,22,43,.86);
+  --bg:#04070e;--navy:#091224;--panel:rgba(11,22,43,.88);
   --el:#007bff;--neon:#00e5ff;--ice:#7dd3fc;--gold:#fbbf24;
   --w:#f8fafc;--mut:#b4c2d6;--line:rgba(125,211,252,.22);
   --ease:cubic-bezier(.16,1,.3,1)
@@ -24,9 +24,10 @@ a{color:var(--neon)}
 
 .bgfx{
   position:fixed;inset:0;height:100vh;z-index:0;pointer-events:none;
+  opacity:.36;
   background:
-    linear-gradient(90deg,rgba(3,7,16,.92),rgba(3,10,24,.64) 55%,rgba(3,7,16,.38)),
-    linear-gradient(0deg,rgba(3,7,16,.72),transparent 62%),
+    linear-gradient(90deg,rgba(3,7,16,.92),rgba(3,10,24,.66) 55%,rgba(3,7,16,.42)),
+    linear-gradient(0deg,rgba(3,7,16,.75),transparent 65%),
     url("assets/fundo-maputo-katembe.jpg") center 48%/cover no-repeat
 }
 .glow{
@@ -41,29 +42,30 @@ header{position:sticky;top:0;z-index:100;background:rgba(4,7,14,.92);backdrop-fi
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ice);font:700 .95rem/1.15 Rajdhani,sans-serif}
 .logo{
-  width:42px;height:42px;border-radius:10px;border:1.5px solid var(--neon);
+  width:44px;height:44px;border-radius:10px;border:1.5px solid var(--neon);
   display:grid;place-items:center;box-shadow:0 0 16px rgba(0,229,255,.3);
-  animation:pulseGlow 3.8s ease-in-out infinite
+  overflow:hidden;background:rgba(0,229,255,.06);flex-shrink:0
 }
-@keyframes pulseGlow{0%,100%{box-shadow:0 0 14px rgba(0,229,255,.25)}50%{box-shadow:0 0 24px rgba(0,229,255,.5)}}
+.logo img{width:100%;height:100%;object-fit:contain;padding:3px}
 
-nav{display:flex;gap:1.15rem}
+nav{display:flex;gap:1.1rem}
 nav a{color:var(--mut);text-decoration:none;font-weight:500;font-size:.94rem;transition:color .2s}
 nav a:hover{color:var(--neon)}
 .menu{display:none;background:none;border:1px solid var(--line);color:var(--w);font-size:1.3rem;border-radius:8px;padding:.2rem .6rem;cursor:pointer}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
-  padding:.7rem 1.2rem;border-radius:9px;font:600 .95rem Inter,sans-serif;
+  padding:.68rem 1.15rem;border-radius:9px;font:600 .92rem Inter,sans-serif;
   cursor:pointer;border:1px solid transparent;text-decoration:none;transition:.22s var(--ease)
 }
-.b1{background:var(--el);color:#fff;box-shadow:0 0 18px rgba(0,123,255,.4)}
+.btn-sm{padding:.52rem .88rem;font-size:.86rem}
+.b1{background:var(--el);color:#fff;box-shadow:0 0 18px rgba(0,123,255,.38)}
 .b1:hover{background:#1b88ff;transform:translateY(-2px)}
 .b2{background:rgba(10,19,38,.78);border-color:var(--line);color:var(--w)}
 .b2:hover{border-color:var(--neon);color:var(--neon);transform:translateY(-2px)}
 
 main>section{position:relative;z-index:1}
-.hero{min-height:88vh;display:flex;align-items:center;padding:3rem 0}
+.hero{min-height:86vh;display:flex;align-items:center;padding:3rem 0}
 .hero h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.05;margin:.9rem 0 1rem;max-width:760px}
 .hero p{color:#d5deea;max-width:620px;margin-bottom:.8rem}
 .slogan{color:var(--ice);font-weight:600}
@@ -72,11 +74,11 @@ main>section{position:relative;z-index:1}
   color:var(--neon);border:1px solid rgba(0,229,255,.4);background:rgba(0,229,255,.08);
   padding:.25rem .8rem;border-radius:999px
 }
-.row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.3rem}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.2rem}
 .chip{
-  display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .9rem;border-radius:999px;
+  display:inline-flex;align-items:center;gap:.45rem;padding:.48rem .88rem;border-radius:999px;
   border:1px solid var(--line);background:rgba(10,19,38,.88);color:var(--ice);
-  text-decoration:none;font-size:.9rem;font-weight:500;transition:.2s
+  text-decoration:none;font-size:.88rem;font-weight:500;transition:.2s
 }
 .chip:hover{border-color:var(--neon);color:var(--neon)}
 
@@ -88,7 +90,8 @@ main>section{position:relative;z-index:1}
 
 .card{
   position:relative;background:var(--panel);border:1px solid var(--line);
-  border-radius:12px;padding:1.4rem;overflow:hidden;transition:border-color .22s,transform .25s var(--ease)
+  border-radius:12px;padding:1.4rem;overflow:hidden;transition:border-color .22s,transform .25s var(--ease);
+  display:flex;flex-direction:column
 }
 .card::before{
   content:"";position:absolute;inset:0;
@@ -98,7 +101,8 @@ main>section{position:relative;z-index:1}
 .card:hover::before{opacity:1}
 .card:hover{border-color:var(--neon);transform:translateY(-2px)}
 .card h3{font-size:1.35rem;margin:.45rem 0 .35rem}
-.card p{color:#cfd9e6;font-size:.97rem;margin-bottom:.9rem}
+.card p{color:#cfd9e6;font-size:.96rem;margin-bottom:.9rem}
+.card-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:auto}
 
 .ico-box{
   width:44px;height:44px;border-radius:10px;
@@ -107,72 +111,125 @@ main>section{position:relative;z-index:1}
 }
 .tag{
   display:inline-block;font-size:.82rem;font-weight:600;color:var(--gold);
-  border:1px solid rgba(251,191,36,.4);padding:.1rem .6rem;border-radius:6px;margin-bottom:.4rem
+  border:1px solid rgba(251,191,36,.4);padding:.1rem .6rem;border-radius:6px;margin-bottom:.4rem;width:fit-content
 }
-.price{display:block;color:var(--ice);font-size:.9rem;margin-bottom:.8rem;font-weight:500}
+.dev-pill{
+  display:inline-block;font-size:.76rem;font-weight:600;color:var(--ice);
+  border:1px solid rgba(125,211,252,.35);background:rgba(125,211,252,.08);
+  padding:.12rem .55rem;border-radius:999px;margin-bottom:.45rem;width:fit-content
+}
 
 .ph{
   border:1px dashed rgba(125,211,252,.4);border-radius:10px;
-  background:rgba(4,7,14,.6);display:grid;place-items:center;
-  text-align:center;color:var(--ice);font-size:.85rem;overflow:hidden;position:relative
+  background:rgba(4,7,14,.65);display:grid;place-items:center;
+  text-align:center;color:var(--ice);font-size:.84rem;overflow:hidden;position:relative;padding:.5rem
 }
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.founder{aspect-ratio:9/16;max-height:520px;margin:0 auto 1rem}
+.founder{aspect-ratio:4/3;max-width:440px;width:100%;margin:0 auto 1rem}
 
 .podium{align-items:end}
-.podium .p1{order:2;border:1.5px solid var(--neon);box-shadow:0 0 24px rgba(0,229,255,.2)}
-.podium .p2{order:1}.podium .p3{order:3}
+.podium .p1{order:2;border:1.5px solid var(--neon);box-shadow:0 0 24px rgba(0,229,255,.2)}.podium .p2{order:1}.podium .p3{order:3}
 .pos{font:700 1.5rem Rajdhani,sans-serif;color:var(--neon)}
-.pimg{height:170px;margin:.5rem 0 .8rem}.p1 .pimg{height:230px}
+.pimg{height:170px;margin:.5rem 0 .8rem}.p1 .pimg{height:215px}
 
-.tree{display:flex;justify-content:center;gap:.9rem;flex-wrap:wrap;margin-bottom:1rem;position:relative}
+.tree{display:flex;justify-content:center;gap:.9rem;flex-wrap:wrap;margin-bottom:1rem}
 .node{flex:1;min-width:170px;max-width:230px;text-align:center;background:rgba(4,7,14,.75);border:1px solid var(--line);border-radius:10px;padding:.8rem}
 .node.top{border-color:var(--neon)}
 
 .vid{aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-bottom:.8rem;background:#02050c}
-.vid iframe{width:100%;height:100%;border:0}
+.vid iframe,.vid video{width:100%;height:100%;border:0;display:block}
 
-.logos{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+/* Parcerias compatíveis com imagens de logos */
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
 .logo-btn{
-  width:124px;height:64px;border-radius:10px;border:1px solid var(--line);
-  background:#fff;padding:.45rem;cursor:pointer;display:grid;place-items:center;
-  font:600 .76rem Inter,sans-serif;color:#0b1730;text-align:center;transition:.2s
+  min-height:84px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.96);padding:.65rem .8rem;cursor:pointer;
+  display:grid;place-items:center;font:700 .85rem Inter,sans-serif;color:#0b1730;
+  text-align:center;transition:.2s;width:100%
 }
-.logo-btn:hover{border-color:var(--neon);transform:translateY(-2px);box-shadow:0 0 16px rgba(0,229,255,.35)}
-.logo-btn img{max-width:100%;max-height:100%;object-fit:contain}
+.logo-btn:hover{border-color:var(--neon);transform:translateY(-2px);box-shadow:0 0 18px rgba(0,229,255,.35)}
+.logo-btn img{max-width:100%;max-height:58px;width:auto;height:auto;object-fit:contain;display:block}
 
 .bd{position:fixed;inset:0;background:rgba(2,5,12,.85);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:1rem;z-index:200}
 .bd.on{display:flex}
-.modal{width:100%;max-width:600px;background:var(--navy);border:1px solid var(--neon);border-radius:14px;padding:1.5rem;max-height:92vh;overflow-y:auto}
+.modal{width:100%;max-width:620px;background:var(--navy);border:1px solid var(--neon);border-radius:14px;padding:1.5rem;max-height:90vh;overflow-y:auto}
 .mh{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.6rem}
 .x{background:none;border:none;color:var(--mut);font-size:1.8rem;cursor:pointer;line-height:1}
 
 label{display:block;font-size:.9rem;color:var(--ice);margin:.8rem 0 .3rem}
-input,select,textarea{width:100%;padding:.7rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--w);font:inherit}
-textarea{min-height:90px;resize:vertical}
-.msg{margin-top:.9rem;padding:.75rem;border-radius:8px;font-size:.9rem;display:none;background:rgba(0,229,255,.12);border:1px solid var(--neon)}
+input,select,textarea{width:100%;padding:.68rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--w);font:inherit}
+textarea{min-height:86px;resize:vertical}
+
+.quick-picks{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.45rem}
+.pick-btn{
+  background:rgba(4,7,14,.85);border:1px solid var(--line);color:var(--ice);
+  border-radius:6px;padding:.28rem .58rem;font-size:.8rem;cursor:pointer;transition:.18s
+}
+.pick-btn:hover{border-color:var(--neon);color:var(--neon)}
+
+.msg{margin-top:.9rem;padding:.8rem;border-radius:8px;font-size:.9rem;display:none;background:rgba(0,229,255,.12);border:1px solid var(--neon)}
 .msg.on{display:block}
-.msg.err{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.5);color:#fca5a5}
+.fallback-box{margin-top:.65rem;padding:.65rem;border-radius:8px;background:rgba(4,7,14,.75);border:1px solid var(--line);font-size:.82rem;white-space:pre-wrap;color:#d5deea}
 
 footer{position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--line);padding:2.5rem 1.25rem;text-align:center;color:var(--mut)}
 footer .row{justify-content:center}
 
-.fab{position:fixed;right:1.1rem;bottom:1.1rem;z-index:150;width:58px;height:58px;border-radius:50%;background:var(--navy);border:1.5px solid var(--neon);color:var(--neon);font:700 1rem Rajdhani,sans-serif;cursor:pointer;box-shadow:0 0 20px rgba(0,229,255,.3)}
-.gp{position:fixed;right:1.1rem;bottom:5.4rem;z-index:150;width:340px;max-width:calc(100vw - 2.2rem);background:var(--navy);border:1px solid var(--neon);border-radius:14px;overflow:hidden;display:none}
+/* Assistência fixa no canto inferior (visível mesmo dentro dos modais) */
+.assist-wrap{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:260;
+  display:flex;flex-direction:column;align-items:flex-end;gap:.55rem
+}
+.assist-menu{
+  display:none;align-items:center;gap:.5rem
+}
+.assist-menu.on{display:flex}
+.round-act{
+  width:48px;height:48px;border-radius:50%;background:var(--navy);
+  border:1.5px solid var(--neon);color:var(--neon);display:grid;place-items:center;
+  text-decoration:none;cursor:pointer;box-shadow:0 0 16px rgba(0,229,255,.28);
+  font:700 .85rem Rajdhani,sans-serif;transition:.2s
+}
+.round-act:hover{transform:translateY(-2px);background:rgba(0,229,255,.14)}
+.support-trigger{
+  width:56px;height:56px;border-radius:50%;background:var(--el);
+  border:1.5px solid var(--neon);color:#fff;display:grid;place-items:center;
+  cursor:pointer;box-shadow:0 0 22px rgba(0,229,255,.42);transition:.2s
+}
+.support-trigger:hover{transform:translateY(-2px)}
+
+.gp{
+  position:fixed;right:1.1rem;bottom:5.2rem;z-index:260;
+  width:345px;max-width:calc(100vw - 2.2rem);background:var(--navy);
+  border:1px solid var(--neon);border-radius:14px;overflow:hidden;display:none;
+  box-shadow:0 14px 34px rgba(0,0,0,.7)
+}
 .gp.on{display:block}
-.gh{padding:.8rem 1rem;background:rgba(0,123,255,.16);display:flex;justify-content:space-between;align-items:center;font-weight:700}
-.gl{padding:.9rem;height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;font-size:.92rem}
-.bb{padding:.6rem .75rem;border-radius:10px;max-width:90%}.bb.bot{background:rgba(125,211,252,.12);border:1px solid var(--line)}.bb.me{background:var(--el);align-self:flex-end}
+.gh{padding:.75rem 1rem;background:rgba(0,123,255,.18);display:flex;justify-content:space-between;align-items:center;font-weight:700}
+
+.gatolas-media{
+  height:112px;background:rgba(4,7,14,.85);border-bottom:1px solid var(--line);
+  display:grid;place-items:center;position:relative;overflow:hidden;
+  color:var(--ice);font-size:.78rem;text-align:center;padding:.4rem
+}
+.gatolas-media video,.gatolas-media img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover
+}
+
+.gl{padding:.85rem;height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;font-size:.9rem}
+.bb{padding:.58rem .75rem;border-radius:10px;max-width:90%}
+.bb.bot{background:rgba(125,211,252,.12);border:1px solid var(--line)}
+.bb.me{background:var(--el);align-self:flex-end}
 .gf{display:flex;border-top:1px solid var(--line)}.gf input{border:none;border-radius:0}.gf button{border:none;background:var(--el);color:#fff;padding:0 1rem;cursor:pointer;font-weight:600}
 
+@media(max-width:960px){.logos{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.g3{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
 @media(max-width:860px){
   .menu{display:block}
   nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:1rem 1.25rem;border-bottom:1px solid var(--line)}
   nav.on{display:flex}.nav>.btn{display:none}
 }
-@media(max-width:620px){.g3{grid-template-columns:1fr}.podium .p1,.podium .p2,.podium .p3{order:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:620px){.g3,.logos{grid-template-columns:1fr}.podium .p1,.podium .p2,.podium .p3{order:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -182,11 +239,14 @@ footer .row{justify-content:center}
 <header>
   <div class="wrap nav">
     <a href="#inicio" class="brand">
-      <span class="logo">
-        <svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <path d="M9 11L15 17M27 11L21 17M9 25L15 19M27 25L21 19" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="18" cy="18" r="3.8" stroke="#00e5ff" stroke-width="2"/>
-        </svg>
+      <span class="logo" id="cccLogoBox">
+        <img src="assets/logo-ccc.png" alt="Logótipo CCC" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span style="display:none;place-items:center">
+          <svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M9 11L15 17M27 11L21 17M9 25L15 19M27 25L21 19" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="3.8" stroke="#00e5ff" stroke-width="2"/>
+          </svg>
+        </span>
       </span>
       <span>CCC<br>Centro de Criação e Controlo</span>
     </a>
@@ -199,7 +259,7 @@ footer .row{justify-content:center}
       <a href="#parcerias">Parcerias</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <button class="btn b1" onclick="openReq()">Solicitar serviço</button>
+    <button class="btn b1" onclick="openReq()">Solicitar</button>
     <button class="menu" aria-label="Abrir menu" onclick="$('nav').classList.toggle('on')">☰</button>
   </div>
 </header>
@@ -212,7 +272,7 @@ footer .row{justify-content:center}
     <p>Formação prática, aulas personalizadas, manutenção de drones e captação aérea por foto e vídeo.</p>
     <p class="slogan">Inovação com drones para o futuro de Moçambique.</p>
     <div class="row">
-      <button class="btn b1" onclick="openReq()">Solicitar serviço</button>
+      <button class="btn b1" onclick="openReq()">Solicitar</button>
       <a class="btn b2" href="#quem">Conhecer a CCC</a>
     </div>
     <div class="row" data-soc></div>
@@ -231,26 +291,7 @@ footer .row{justify-content:center}
   <div class="wrap">
     <h2>Cursos disponíveis</h2>
     <p class="lead">Para jovens, estudantes, escolas e empresas.</p>
-    <div class="g g3">
-      <article class="card">
-        <div class="ph" style="height:150px;margin-bottom:.8rem"><img src="assets/curso-pilotagem.jpg" alt="" onerror="this.remove()"><span>assets/curso-pilotagem.jpg</span></div>
-        <h3>Pilotagem de drones</h3>
-        <p>Controlo seguro, noções de voo e prática acompanhada.</p>
-        <button class="btn b1" onclick="openReq('Curso: Pilotagem de drones')">Pedir informações</button>
-      </article>
-      <article class="card">
-        <div class="ph" style="height:150px;margin-bottom:.8rem"><img src="assets/curso-fpv.jpg" alt="" onerror="this.remove()"><span>assets/curso-fpv.jpg</span></div>
-        <h3>Formação FPV</h3>
-        <p>Simulador, precisão de voo e prática em pista.</p>
-        <button class="btn b1" onclick="openReq('Curso: Formação FPV')">Pedir informações</button>
-      </article>
-      <article class="card">
-        <div class="ph" style="height:150px;margin-bottom:.8rem"><img src="assets/curso-robotica.jpg" alt="" onerror="this.remove()"><span>assets/curso-robotica.jpg</span></div>
-        <h3>Robótica com materiais reciclados</h3>
-        <p>Assistência na montagem de robôs feitos com materiais reciclados.</p>
-        <button class="btn b1" onclick="openReq('Curso: Robótica com materiais reciclados')">Pedir informações</button>
-      </article>
-    </div>
+    <div class="g g3" id="coursesGrid"></div>
   </div>
 </section>
 
@@ -260,12 +301,12 @@ footer .row{justify-content:center}
       <h2>Quem somos</h2>
       <p>A CCC é um espaço de aprendizagem e desenvolvimento tecnológico, dedicado à construção, pilotagem e utilização de drones em contextos educacionais, criativos e tecnológicos.</p>
       <p>Além das actividades práticas, realiza demonstrações, palestras e projectos com jovens e estudantes, despertando o interesse pela tecnologia, pela criatividade e pela aviação moderna.</p>
-      <p>Faz também parte da CCC a iniciativa CCC Express Delivery, que explora novas formas de usar drones, realidade virtual e sistemas autónomos.</p>
+      <p>Faz também parte da CCC a iniciativa CCC Express Delivery, que explora novas formas de usar drones, realidade virtual e sistemas autónomos, bem como a SkyView AeroView, que faz filmagens, fotografia aérea e cobertura de eventos.</p>
       <p style="margin:0">O projecto é liderado por Cleiton Michaque, conhecido como “Drone Man”, pioneiro no ensino e desenvolvimento de drones em Moçambique.</p>
     </article>
     <article class="card">
       <span class="tag">Fundador</span>
-      <div class="ph founder"><img src="assets/cleiton-michaque.jpg" alt="Cleiton Michaque" onerror="this.remove()"><span>Foto 9:16<br>assets/cleiton-michaque.jpg</span></div>
+      <div class="ph founder"><img src="assets/cleiton-michaque.jpg" alt="Cleiton Michaque" onerror="this.remove()"><span>Foto 4:3<br>assets/cleiton-michaque.jpg</span></div>
       <h3>Cleiton Michaque</h3>
       <p style="margin:0">Actua em tecnologia, pilotagem, criação de conteúdo e educação, e participa em projectos e demonstrações que promovem a cultura de drones e a inovação em Moçambique.</p>
     </article>
@@ -279,7 +320,7 @@ footer .row{justify-content:center}
     <div class="g g3 podium" id="podium"></div>
     <div class="row">
       <button class="btn b1" onclick="openM('rankM')">Ver árvore do ranking</button>
-      <button class="btn b2" onclick="openCert()">Validar certificado</button>
+      <button class="btn b2" onclick="openM('hubM')">Certificados, árvore completa e desafios</button>
     </div>
   </div>
 </section>
@@ -289,9 +330,21 @@ footer .row{justify-content:center}
     <h2>Vídeos da CCC</h2>
     <p class="lead">Voos, testes e projectos com os nossos alunos.</p>
     <div class="g g3">
-      <article class="card"><div class="vid"><iframe src="https://www.youtube.com/embed/fi3HnHmtrL8" title="Demonstração FPV CCC" loading="lazy" allowfullscreen></iframe></div><h3>Demonstração FPV</h3><p style="margin:0">Voos, eventos e projectos educativos da equipa CCC.</p></article>
-      <article class="card"><div class="vid"><iframe src="https://www.youtube.com/embed/YjIMEaUpuBM" title="Alunos da CCC voaram um drone na chuva" loading="lazy" allowfullscreen></iframe></div><h3>Alunos da CCC voaram um drone na chuva</h3><p style="margin:0">Construção e teste do drone, até ao voo debaixo de chuva.</p></article>
-      <article class="card"><div class="vid"><iframe src="https://www.youtube.com/embed/abt_a2P6g9g" title="Construção e testes" loading="lazy" allowfullscreen></iframe></div><h3>Construção e testes</h3><p style="margin:0">Desenvolvimento técnico e testes de drones.</p></article>
+      <article class="card">
+        <div class="vid"><iframe src="https://www.youtube.com/embed/fi3HnHmtrL8" title="Uma competição de drones" loading="lazy" allowfullscreen></iframe></div>
+        <h3>Uma competição de drones</h3>
+        <p style="margin:0">Voos, provas e projectos educativos da equipa CCC.</p>
+      </article>
+      <article class="card">
+        <div class="vid"><iframe src="https://www.youtube.com/embed/abt_a2P6g9g" title="Alunos da CCC voaram um drone na chuva" loading="lazy" allowfullscreen></iframe></div>
+        <h3>Alunos da CCC voaram um drone na chuva</h3>
+        <p style="margin:0">Registo prático de voo com drone na chuva.</p>
+      </article>
+      <article class="card">
+        <div class="vid"><iframe src="https://www.youtube.com/embed/YjIMEaUpuBM" title="Um dia de aulas da CCC numa escola" loading="lazy" allowfullscreen></iframe></div>
+        <h3>Um dia de aulas da CCC numa escola</h3>
+        <p style="margin:0">Atividade prática e demonstração da CCC em ambiente escolar.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -312,10 +365,10 @@ footer .row{justify-content:center}
   <div class="row" data-soc></div>
 </footer>
 
-<!-- Pedido de serviço -->
+<!-- Modal: Pedido de serviço / inscrição -->
 <div class="bd" id="reqM"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="reqT">
-  <div class="mh"><h3 id="reqT">Solicitar serviço</h3><button class="x" aria-label="Fechar" onclick="closeM('reqM')">&times;</button></div>
-  <p style="color:var(--mut);font-size:.92rem">Preencha os dados. Ao enviar, abre-se o seu e-mail com o pedido pronto, para <strong id="reqTo"></strong>.</p>
+  <div class="mh"><h3 id="reqT">Solicitar / inscrever-se</h3><button class="x" aria-label="Fechar" onclick="closeM('reqM')">&times;</button></div>
+  <p style="color:var(--mut);font-size:.92rem">Preencha ou personalize os campos. Destino: <strong id="reqTo"></strong>.</p>
   <form onsubmit="sendReq(event)">
     <label for="rS">Serviço ou curso</label>
     <input id="rS" list="svc" required>
@@ -327,16 +380,22 @@ footer .row{justify-content:center}
       <option value="Curso: Robótica com materiais reciclados">
       <option value="Aulas personalizadas">
     </datalist>
+
     <label for="rM">Como prefere as aulas ou o serviço?</label>
     <select id="rM">
       <option>Presencial, na CCC</option>
       <option>O professor vai ao meu local</option>
       <option>Ainda não sei</option>
     </select>
-    <div class="g g2" style="gap:.8rem">
-      <div><label for="rD">Dias preferidos</label><input id="rD" placeholder="Ex.: sábados"></div>
-      <div><label for="rH">Hora preferida</label><input id="rH" placeholder="Ex.: 14h"></div>
-    </div>
+
+    <label for="rD">Dias preferidos (clique para adicionar ou escreva)</label>
+    <input id="rD" placeholder="Ex.: Segunda, Quarta, Sábado">
+    <div class="quick-picks" id="dayPicks"></div>
+
+    <label for="rH">Hora preferida (clique para escolher ou escreva)</label>
+    <input id="rH" placeholder="Ex.: 14h">
+    <div class="quick-picks" id="hourPicks"></div>
+
     <label for="rN">Nome completo</label><input id="rN" required autocomplete="name">
     <div class="g g2" style="gap:.8rem">
       <div><label for="rA">Idade</label><input id="rA" type="number" min="6" max="99" required></div>
@@ -347,44 +406,122 @@ footer .row{justify-content:center}
       <div><label for="rE">O seu e-mail</label><input id="rE" type="email" autocomplete="email" required></div>
     </div>
     <label for="rMsg">Mensagem</label><textarea id="rMsg" placeholder="Conte-nos o que precisa..."></textarea>
-    <button class="btn b1" style="width:100%;margin-top:1.1rem" type="submit">Enviar pedido por e-mail</button>
+    <button class="btn b1" style="width:100%;margin-top:1.1rem" type="submit">Enviar</button>
   </form>
   <div class="msg" id="reqMsg"></div>
 </div></div>
 
-<!-- Árvore do ranking -->
+<!-- Modal: Assistir vídeo do serviço / curso (preparado para o vídeo futuro) -->
+<div class="bd" id="vidM"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="vidT">
+  <div class="mh"><h3 id="vidT">Apresentação em vídeo</h3><button class="x" aria-label="Fechar" onclick="closeVidModal()">&times;</button></div>
+  <p style="color:var(--mut);font-size:.9rem;margin-bottom:.75rem" id="vidDesc"></p>
+  <div class="vid" id="vidContainer"></div>
+  <div class="row" style="margin-top:.8rem">
+    <button class="btn b1" id="vidReqBtn">Continuar</button>
+  </div>
+</div></div>
+
+<!-- Modal: Árvore do ranking -->
 <div class="bd" id="rankM"><div class="modal" style="max-width:760px" role="dialog" aria-modal="true">
   <div class="mh"><h3>Árvore do ranking</h3><button class="x" aria-label="Fechar" onclick="closeM('rankM')">&times;</button></div>
   <div id="tree"></div>
   <p style="color:var(--mut);font-size:.9rem;margin-top:.5rem">A lista completa de pilotos certificados fica disponível com a validação do certificado.</p>
 </div></div>
 
-<!-- Validar certificado -->
-<div class="bd" id="certM"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="certT">
-  <div class="mh"><h3 id="certT">Validar certificado</h3><button class="x" aria-label="Fechar" onclick="closeM('certM')">&times;</button></div>
-  <form onsubmit="checkCert(event)">
-    <label for="cN">Nome do piloto</label><input id="cN" required>
-    <label for="cC">Código do certificado</label><input id="cC" required autocomplete="off">
-    <button class="btn b1" style="width:100%;margin-top:1.1rem" type="submit">Validar</button>
-  </form>
-  <div class="msg" id="certMsg"></div>
+<!-- Modal: Certificados, Árvore Completa, Pilotos, Novidades, Desafios e Recompensas -->
+<div class="bd" id="hubM"><div class="modal" style="max-width:720px" role="dialog" aria-modal="true" aria-labelledby="hubT">
+  <div class="mh"><h3 id="hubT">Certificados, Árvore Completa e Desafios</h3><button class="x" aria-label="Fechar" onclick="closeM('hubM')">&times;</button></div>
+  <div class="g g2" style="gap:.9rem;margin-top:.6rem">
+    <div class="card" style="padding:1rem">
+      <span class="dev-pill">Em desenvolvimento</span>
+      <h3 style="font-size:1.15rem">Certificados</h3>
+      <p style="font-size:.88rem;margin:0">Consulta e validação de certificados emitidos pela CCC em desenvolvimento.</p>
+    </div>
+    <div class="card" style="padding:1rem">
+      <span class="dev-pill">Em desenvolvimento</span>
+      <h3 style="font-size:1.15rem">Árvore Completa & Pilotos</h3>
+      <p style="font-size:.88rem;margin:0">Visualização expandida de todos os pilotos certificados em desenvolvimento.</p>
+    </div>
+    <div class="card" style="padding:1rem">
+      <span class="dev-pill">Em desenvolvimento</span>
+      <h3 style="font-size:1.15rem">Novidades & Novos Desafios</h3>
+      <p style="font-size:.88rem;margin:0">Próximas provas, desafios de voo e atualizações da CCC em desenvolvimento.</p>
+    </div>
+    <div class="card" style="padding:1rem">
+      <span class="dev-pill">Em desenvolvimento</span>
+      <h3 style="font-size:1.15rem">Futuras Recompensas</h3>
+      <p style="font-size:.88rem;margin:0">Sistema de recompensas e conquistas para pilotos em desenvolvimento.</p>
+    </div>
+  </div>
 </div></div>
 
-<!-- Parceiro -->
+<!-- Modal: Parceiro -->
 <div class="bd" id="parM"><div class="modal" role="dialog" aria-modal="true"><div id="parBody"></div></div></div>
 
-<!-- Gatolas -->
-<button class="fab" onclick="$('gp').classList.toggle('on')" aria-label="Abrir Gatolas">AI</button>
-<div class="gp" id="gp">
-  <div class="gh"><span>GATOLAS</span><button class="x" aria-label="Fechar" onclick="$('gp').classList.remove('on')">&times;</button></div>
-  <div class="gl" id="gl"><div class="bb bot">Olá, seja bem-vindo! Sou o Gatolas, assistente do senhor Cleiton. De que ajuda precisa?</div></div>
-  <form class="gf" onsubmit="askG(event)"><input id="gi" placeholder="Pergunte sobre a CCC..." aria-label="Mensagem" required><button>Enviar</button></form>
+<!-- Painel Gatolas -->
+<div class="gp" id="gp" role="dialog" aria-label="Gatolas, assistente virtual">
+  <div class="gh">
+    <span>GATOLAS</span>
+    <button class="x" aria-label="Fechar" onclick="$('gp').classList.remove('on')">&times;</button>
+  </div>
+  <div class="gatolas-media" id="gatolasMedia">
+    <video src="assets/gatolas-anim.mp4" autoplay loop muted playsinline onerror="this.remove()"></video>
+    <img src="assets/gatolas-anim.png" alt="Gatolas animado" onerror="this.remove()">
+    <span>Animação / Vídeo Gatolas<br><code>assets/gatolas-anim.mp4</code></span>
+  </div>
+  <div class="gl" id="gl">
+    <div class="bb bot">Olá, seja bem-vindo! Sou o Gatolas, assistente do senhor Cleiton. De que ajuda precisa?</div>
+  </div>
+  <form class="gf" onsubmit="askG(event)">
+    <input id="gi" placeholder="Pergunte sobre a CCC..." aria-label="Mensagem" required>
+    <button>Enviar</button>
+  </form>
+</div>
+
+<!-- Botão de Suporte com ícone de fones + 2 opções (Chamada e Gatolas) -->
+<div class="assist-wrap" aria-label="Suporte">
+  <div class="assist-menu" id="assistMenu">
+    <a class="round-act" href="tel:+258878956680" title="Ligar agora" aria-label="Ligar agora">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+    </a>
+    <button class="round-act" type="button" title="Falar com Gatolas" aria-label="Falar com Gatolas" onclick="openGatolasFromAssist()">AI</button>
+  </div>
+  <button class="support-trigger" type="button" onclick="toggleAssistMenu()" title="Suporte" aria-label="Abrir opções de suporte">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+    </svg>
+  </button>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
 const EM="cccclubededronesfpvmocambique@gmail.com";
-const BACKEND_URL=""; // Preencher com a URL do backend quando estiver pronto (nunca colocar chaves secretas aqui)
+const PHONE_RAW="+258878956680";
+const PHONE_DISP="+258 87 895 6680";
+
+/* =========================================================
+   API DO GATOLAS (preencher quando quiser ligar IA real)
+========================================================= */
+const GATOLAS_API={
+  endpoint:"",
+  apiKey:"",
+  model:"gpt-4o-mini"
+};
+
+/* =========================================================
+   VÍDEO FUTURO PARA CURSOS / SERVIÇOS (3 em 1)
+========================================================= */
+const FUTURE_VIDEO={
+  title:"Apresentação de Cursos e Serviços da CCC",
+  desc:"Vídeo de apresentação será publicado futuramente nas redes sociais da CCC.",
+  embedUrl:"", // Ex.: "https://www.youtube.com/embed/SEU_ID"
+  videoFile:"", // Ex.: "assets/apresentacao-ccc.mp4"
+  showSocialLink:false, // Mudar para true quando quiser mostrar o link das redes sociais
+  socialUrl:"https://www.tiktok.com/@ccc.clube.de.dron"
+};
 
 /* Ícones SVG */
 const IC={
@@ -404,12 +541,12 @@ const IC={
 const ic=(k,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 
 const SERVICES=[
-  {i:"pilot",t:"Aulas de pilotagem",d:"Aprenda a pilotar com segurança, do básico ao avançado, para particulares e escolas.",p:"Preço: sob consulta",cta:"Pedir aulas",req:"Aulas de pilotagem"},
-  {i:"cam",t:"Filmagens e fotos aéreas",d:"Vídeo e fotografia com drone para eventos, empresas e projectos. Edição de vídeo incluída.",p:"Preço: sob consulta",cta:"Pedir orçamento",req:"Filmagens e fotos aéreas"},
-  {i:"wrench",t:"Manutenção de drones",d:"Reparação, revisão e assistência técnica ao seu drone.",p:"Preço: sob consulta",cta:"Pedir assistência",req:"Manutenção de drones"},
-  {i:"calendar",t:"Aulas à sua medida",d:"Escolha os dias e as horas. As aulas podem ser na CCC ou o professor vai ter consigo.",p:"Preço: sob consulta",cta:"Marcar aulas",req:"Aulas personalizadas"},
-  {i:"cert",t:"Certificado de piloto",d:"Quem conclui a formação recebe o certificado da CCC e entra no ranking de pilotos.",p:"",cta:"Ver ranking",href:"#ranking"},
-  {i:"shop",t:"Drones e componentes",d:"Venda de drones e componentes. Estamos a preparar.",p:"",soon:true}
+  {i:"pilot",t:"Aulas de pilotagem",d:"Aprenda a pilotar com segurança, do básico ao avançado, para particulares e escolas.",cta:"Solicitar",req:"Aulas de pilotagem"},
+  {i:"cam",t:"Filmagens e fotos aéreas",d:"Vídeo e fotografia com drone para eventos, empresas e projectos. Edição de vídeo incluída.",cta:"Solicitar",req:"Filmagens e fotos aéreas"},
+  {i:"wrench",t:"Manutenção de drones",d:"Reparação, revisão e assistência técnica ao seu drone.",cta:"Solicitar",req:"Manutenção de drones"},
+  {i:"calendar",t:"Aulas à sua medida",d:"Escolha os dias e as horas. As aulas podem ser na CCC ou o professor vai ter consigo.",cta:"Solicitar",req:"Aulas personalizadas"},
+  {i:"cert",t:"Certificado de piloto",d:"Quem conclui a formação recebe o certificado da CCC e entra no ranking de pilotos.",cta:"Ver ranking",href:"#ranking"},
+  {i:"shop",t:"Drones e componentes",d:"Venda de drones e componentes. Estamos a preparar.",soon:true}
 ];
 
 $("servicesGrid").innerHTML=SERVICES.map(s=>`
@@ -418,8 +555,28 @@ $("servicesGrid").innerHTML=SERVICES.map(s=>`
     <h3>${s.t}</h3>
     ${s.soon?'<span class="tag">Em breve</span>':""}
     <p>${s.d}</p>
-    ${s.p?`<span class="price">${s.p}</span>`:""}
-    ${s.href?`<a class="btn b2" href="${s.href}">${s.cta}</a>`:s.req?`<button class="btn b1" onclick="openReq('${s.req}')">${s.cta}</button>`:""}
+    <div class="card-actions">
+      ${s.href?`<a class="btn btn-sm b2" href="${s.href}">${s.cta}</a>`:s.req?`<button class="btn btn-sm b1" onclick="openReq('${s.req}')">${s.cta}</button>`:""}
+      ${!s.soon?`<button class="btn btn-sm b2" onclick="openVideoModal('${s.t}')">Assistir vídeo</button>`:""}
+    </div>
+  </article>
+`).join("");
+
+const COURSES=[
+  {img:"assets/curso-pilotagem.jpg",t:"Pilotagem de drones",d:"Controlo seguro, noções de voo e prática acompanhada.",req:"Curso: Pilotagem de drones"},
+  {img:"assets/curso-fpv.jpg",t:"Formação FPV",d:"Simulador, precisão de voo e prática em pista.",req:"Curso: Formação FPV"},
+  {img:"assets/curso-robotica.jpg",t:"Robótica com materiais reciclados",d:"Assistência na montagem de robôs feitos com materiais reciclados.",req:"Curso: Robótica com materiais reciclados"}
+];
+
+$("coursesGrid").innerHTML=COURSES.map(c=>`
+  <article class="card">
+    <div class="ph" style="height:150px;margin-bottom:.8rem"><img src="${c.img}" alt="" onerror="this.remove()"><span>${c.img}</span></div>
+    <h3>${c.t}</h3>
+    <p>${c.d}</p>
+    <div class="card-actions">
+      <button class="btn btn-sm b1" onclick="openReq('${c.req}')">Inscrever-se</button>
+      <button class="btn btn-sm b2" onclick="openVideoModal('${c.t}')">Assistir vídeo</button>
+    </div>
   </article>
 `).join("");
 
@@ -440,7 +597,7 @@ document.addEventListener("mousemove",e=>{
   const c=e.target.closest&&e.target.closest(".card");
   if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}
 });
-const fade=()=>{$("bgfx").style.opacity=Math.max(0,1-scrollY/(innerHeight*.85))};
+const fade=()=>{$("bgfx").style.opacity=Math.max(0,.36*(1-scrollY/(innerHeight*.85)))};
 addEventListener("scroll",fade,{passive:true});fade();
 document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>$("nav").classList.remove("on")));
 
@@ -471,7 +628,11 @@ const PAR={
   gis:{n:"GIS Monitoring",logo:"logo-gis-monitoring",e:"",d:"Geotecnologia e drones para mapeamento, monitoramento e análises confiáveis, para empresas, estudantes e projectos. Soluções em drones, GIS e monitoramento ambiental.",s:[["instagram","Instagram","https://www.instagram.com/gis_monitoring_"],["facebook","Facebook","https://web.facebook.com/profile.php?id=61584588189938"]]},
   ccced:{n:"CCC Express Delivery",logo:"logo-ccc-express",e:"cccexpressdelivery@gmail.com",d:"Delivery e logística em Maputo e Matola para restaurantes, lojas e empresas: restaurantes parceiros, encomendas e transporte de cargas. Hoje opera com motas e quer, no futuro, entregar também com drones. WhatsApp: 874626205.",s:[["site","Site","https://sites.google.com/view/cccexpressdelivery/in%C3%ADcio"],["tiktok","TikTok","https://www.tiktok.com/@cccexpressdelivery1"],["instagram","Instagram","https://www.instagram.com/cccexpressdelivery"],["facebook","Facebook","https://web.facebook.com/profile.php?id=61573305728222"]]}
 };
-$("logos").innerHTML=Object.entries(PAR).map(([k,p])=>`<button class="logo-btn" onclick="openPar('${k}')" aria-label="${p.n}"><img src="assets/${p.logo}.png" alt="${p.n}" onerror="this.replaceWith(document.createTextNode(this.alt))"></button>`).join("");
+$("logos").innerHTML=Object.entries(PAR).map(([k,p])=>`
+  <button class="logo-btn" onclick="openPar('${k}')" aria-label="${p.n}">
+    <img src="assets/${p.logo}.png" alt="${p.n}" onerror="this.onerror=null;this.src='assets/${p.logo}.jpg';this.onerror=function(){this.replaceWith(document.createTextNode(this.alt))}">
+  </button>
+`).join("");
 function openPar(k){
   const p=PAR[k];
   const soc=p.s.concat(p.e?[["email","E-mail","mailto:"+p.e]]:[]);
@@ -479,55 +640,135 @@ function openPar(k){
     <div class="mh"><h3>${p.n}</h3><button class="x" aria-label="Fechar" onclick="closeM('parM')">&times;</button></div>
     <p style="color:#cfd9e6">${p.d}</p>
     <div class="row">${chips(soc)}</div>
-    <div class="row"><button class="btn b1" onclick="closeM('parM');openReq('Serviço: ${p.n}','${p.e||EM}')">Solicitar por e-mail</button></div>
+    <div class="row"><button class="btn b1" onclick="closeM('parM');openReq('Serviço: ${p.n}','${p.e||EM}')">Solicitar</button></div>
   `;
   openM("parM");
 }
 
-/* Pedido por e-mail */
+/* Opções rápidas de dias e horas */
+const DAYS=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+const HOURS=["09h","11h","14h","16h","18h"];
+$("dayPicks").innerHTML=DAYS.map(d=>`<button type="button" class="pick-btn" onclick="toggleDay('${d}')">${d}</button>`).join("");
+$("hourPicks").innerHTML=HOURS.map(h=>`<button type="button" class="pick-btn" onclick="$('rH').value='${h}'">${h}</button>`).join("");
+
+function toggleDay(day){
+  const inp=$("rD");
+  const list=inp.value.split(",").map(x=>x.trim()).filter(Boolean);
+  const idx=list.indexOf(day);
+  if(idx>=0)list.splice(idx,1);else list.push(day);
+  inp.value=list.join(", ");
+}
+
+/* Modal de vídeo */
+function openVideoModal(itemName){
+  $("vidT").textContent=`${itemName} — Vídeo`;
+  $("vidDesc").textContent=FUTURE_VIDEO.desc;
+  $("vidReqBtn").onclick=()=>{closeVidModal();openReq(itemName)};
+  if(FUTURE_VIDEO.embedUrl){
+    $("vidContainer").innerHTML=`<iframe src="${FUTURE_VIDEO.embedUrl}" title="${FUTURE_VIDEO.title}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+  }else if(FUTURE_VIDEO.videoFile){
+    $("vidContainer").innerHTML=`<video src="${FUTURE_VIDEO.videoFile}" controls autoplay playsinline></video>`;
+  }else{
+    $("vidContainer").innerHTML=`<div class="ph" style="height:100%;border:none"><span>Vídeo em preparação para publicação futura.</span></div>`;
+  }
+  openM("vidM");
+}
+function closeVidModal(){
+  $("vidContainer").innerHTML="";
+  closeM("vidM");
+}
+
+/* Envio de solicitação */
 let TO=EM;
 function openReq(topic,to){
   TO=to||EM;$("reqTo").textContent=TO;$("rS").value=topic||"";
-  $("reqMsg").className="msg";openM("reqM");
+  $("reqMsg").className="msg";$("reqMsg").innerHTML="";openM("reqM");
 }
 function sendReq(e){
   e.preventDefault();const v=id=>$(id).value.trim();
-  const body=`Serviço: ${v("rS")}\nModalidade: ${v("rM")}\nDias preferidos: ${v("rD")}\nHora preferida: ${v("rH")}\nNome: ${v("rN")}\nIdade: ${v("rA")}\nProvíncia e bairro: ${v("rP")}\nTelefone: ${v("rT")}\nE-mail: ${v("rE")}\n\nMensagem:\n${v("rMsg")}`;
-  const url=`mailto:${TO}?subject=${encodeURIComponent("[CCC] "+v("rS")+" — "+v("rN"))}&body=${encodeURIComponent(body)}`+(TO!==EM?`&cc=${EM}`:"");
-  location.href=url;const m=$("reqMsg");m.className="msg on";m.innerHTML=`A abrir o seu e-mail. Se não abrir, <a href="${url}">clique aqui</a>.`;
+  const body=
+`Serviço/Curso: ${v("rS")}
+Modalidade: ${v("rM")}
+Dias preferidos: ${v("rD")||"A combinar"}
+Hora preferida: ${v("rH")||"A combinar"}
+Nome: ${v("rN")}
+Idade: ${v("rA")}
+Província e bairro: ${v("rP")}
+Telefone: ${v("rT")}
+E-mail do cliente: ${v("rE")}
+
+Mensagem:
+${v("rMsg")||"-"}`;
+  const subj="[CCC] "+v("rS")+" — "+v("rN");
+  const mailto=`mailto:${encodeURIComponent(TO)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`+(TO!==EM?`&cc=${encodeURIComponent(EM)}`:"");
+  const waText=encodeURIComponent(`Olá CCC, envio o meu pedido:\n\n${body}`);
+  const waUrl=`https://wa.me/${PHONE_RAW.replace(/\D/g,"")}?text=${waText}`;
+
+  window.open(mailto,"_blank");
+
+  const m=$("reqMsg");
+  m.className="msg on";
+  m.innerHTML=`
+    <div>Se o aplicativo de e-mail não abriu, use uma das opções abaixo:</div>
+    <div class="row" style="margin-top:.55rem">
+      <a class="btn btn-sm b1" href="${mailto}">Abrir E-mail</a>
+      <button type="button" class="btn btn-sm b2" id="copyReqBtn">Copiar texto</button>
+      <a class="btn btn-sm b2" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="fallback-box">Para: ${TO}\nAssunto: ${subj}\n\n${body}</div>
+  `;
+  $("copyReqBtn").onclick=()=>{
+    navigator.clipboard?.writeText(`Para: ${TO}\nAssunto: ${subj}\n\n${body}`);
+    $("copyReqBtn").textContent="Copiado!";
+  };
 }
 
-/* Validar certificado */
-function openCert(){$("certMsg").className="msg";$("certMsg").textContent="";openM("certM")}
-async function checkCert(e){
-  e.preventDefault();
-  const nome=$("cN").value.trim(),codigo=$("cC").value.trim().toUpperCase(),m=$("certMsg");
-  if(!BACKEND_URL){
-    m.className="msg on err";
-    m.textContent=`A validação automática ainda não está ligada. Para confirmar o certificado de ${nome} (${codigo}), envie e-mail para ${EM}.`;
-    return;
-  }
-  try{
-    const r=await fetch(BACKEND_URL+"/certificates/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:nome,code:codigo})});
-    if(!r.ok)throw 0;
-    const j=await r.json();
-    m.className=j.valid?"msg on":"msg on err";
-    m.textContent=j.valid?`Certificado válido para ${nome}.`:"Certificado não encontrado ou inválido.";
-  }catch{
-    m.className="msg on err";
-    m.textContent="Não foi possível validar agora. Tente novamente.";
-  }
+/* Suporte com fones + 2 botões */
+function toggleAssistMenu(){
+  $("gp").classList.remove("on");
+  $("assistMenu").classList.toggle("on");
+}
+function openGatolasFromAssist(){
+  $("assistMenu").classList.remove("on");
+  $("gp").classList.add("on");
 }
 
-/* Gatolas */
-function askG(e){
+async function askG(e){
   e.preventDefault();const i=$("gi"),t=i.value.trim();if(!t)return;
   const add=(c,x)=>{const d=document.createElement("div");d.className="bb "+c;d.textContent=x;$("gl").appendChild(d);$("gl").scrollTop=1e5};
-  add("me",t);const l=t.toLowerCase();
+  add("me",t);i.value="";
+  const l=t.toLowerCase();
+
+  if(/pessoal|privado|idade|morada|endere[cç]o|telefone|sal[aá]rio|fam[ií]lia/.test(l)){
+    return add("bot","Informação restrita.");
+  }
+
+  if(GATOLAS_API.endpoint && GATOLAS_API.apiKey){
+    try{
+      const r=await fetch(GATOLAS_API.endpoint,{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+GATOLAS_API.apiKey},
+        body:JSON.stringify({
+          model:GATOLAS_API.model,
+          messages:[
+            {role:"system",content:"És o Gatolas, assistente oficial da CCC (Centro de Criação e Controlo) em Moçambique, liderada por Cleiton Michaque. Responde de forma clara, prestativa e breve, sem revelar dados pessoais/privados."},
+            {role:"user",content:t}
+          ]
+        })
+      });
+      if(r.ok){
+        const j=await r.json();
+        const reply=j.choices?.[0]?.message?.content || j.reply;
+        if(reply)return add("bot",reply);
+      }
+    }catch{}
+  }
+
   let r="Posso ajudar com informações sobre a CCC, cursos, serviços, ranking, vídeos e parcerias.";
-  if(/pessoal|privado|idade|morada|telefone/.test(l))r="Informação restrita.";
-  else if(/contact|contat|cleiton|diretor|fundador/.test(l))r=`Para falar com Cleiton Michaque, envie um e-mail para ${EM} e solicite contacto com o diretor e fundador.`;
-  add("bot",r);i.value="";
+  if(/contact|contat|cleiton|diretor|fundador/.test(l))r=`Para falar com Cleiton Michaque, envie um e-mail para ${EM} e solicite contacto com o diretor e fundador, ou ligue para ${PHONE_DISP}.`;
+  else if(/curso|aula|rob[oó]|recicla|certificad/.test(l))r="A CCC oferece pilotagem de drones, formação FPV, aulas personalizadas e robótica com materiais reciclados, com certificado da formação.";
+  else if(/parceir|skyview|aeroview|helena|gis|express/.test(l))r="Na secção Parcerias encontra SkyView AeroView, Helena Eventos, GIS Monitoring e CCC Express Delivery.";
+  add("bot",r);
 }
 </script>
 </body>
