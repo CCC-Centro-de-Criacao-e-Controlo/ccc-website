@@ -104,6 +104,10 @@ main>section{position:relative;z-index:1}
 .card p{color:#cfd9e6;font-size:.96rem;margin-bottom:.9rem}
 .card-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:auto}
 
+.pts{list-style:none;margin:0 0 1rem}
+.pts li{display:flex;align-items:center;gap:.5rem;color:#cfd9e6;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--neon);flex-shrink:0}
+
 .ico-box{
   width:44px;height:44px;border-radius:10px;
   border:1px solid rgba(0,229,255,.32);background:rgba(0,229,255,.08);
@@ -377,7 +381,7 @@ footer .row{justify-content:center}
       <option value="Curso: Formação FPV">
       <option value="Filmagens e fotos aéreas">
       <option value="Manutenção de drones">
-      <option value="Curso: Robótica com materiais reciclados">
+      <option value="Curso: Robótica e STEM">
       <option value="Aulas personalizadas">
     </datalist>
 
@@ -411,7 +415,7 @@ footer .row{justify-content:center}
   <div class="msg" id="reqMsg"></div>
 </div></div>
 
-<!-- Modal: Assistir vídeo do serviço / curso (preparado para o vídeo futuro) -->
+<!-- Modal: Assistir vídeo do serviço / curso -->
 <div class="bd" id="vidM"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="vidT">
   <div class="mh"><h3 id="vidT">Apresentação em vídeo</h3><button class="x" aria-label="Fechar" onclick="closeVidModal()">&times;</button></div>
   <p style="color:var(--mut);font-size:.9rem;margin-bottom:.75rem" id="vidDesc"></p>
@@ -517,9 +521,9 @@ const GATOLAS_API={
 const FUTURE_VIDEO={
   title:"Apresentação de Cursos e Serviços da CCC",
   desc:"Vídeo de apresentação será publicado futuramente nas redes sociais da CCC.",
-  embedUrl:"", // Ex.: "https://www.youtube.com/embed/SEU_ID"
-  videoFile:"", // Ex.: "assets/apresentacao-ccc.mp4"
-  showSocialLink:false, // Mudar para true quando quiser mostrar o link das redes sociais
+  embedUrl:"",
+  videoFile:"",
+  showSocialLink:false,
   socialUrl:"https://www.tiktok.com/@ccc.clube.de.dron"
 };
 
@@ -562,17 +566,19 @@ $("servicesGrid").innerHTML=SERVICES.map(s=>`
   </article>
 `).join("");
 
+/* Organização dos cursos disponíveis com espaço de imagem */
 const COURSES=[
-  {img:"assets/curso-pilotagem.jpg",t:"Pilotagem de drones",d:"Controlo seguro, noções de voo e prática acompanhada.",req:"Curso: Pilotagem de drones"},
-  {img:"assets/curso-fpv.jpg",t:"Formação FPV",d:"Simulador, precisão de voo e prática em pista.",req:"Curso: Formação FPV"},
-  {img:"assets/curso-robotica.jpg",t:"Robótica com materiais reciclados",d:"Assistência na montagem de robôs feitos com materiais reciclados.",req:"Curso: Robótica com materiais reciclados"}
+  {img:"assets/curso-pilotagem.jpg",t:"Pilotagem de drones",d:"Controlo seguro e prática acompanhada.",pts:["Segurança e controlo de voo","Prática acompanhada","Certificado da CCC"],req:"Curso: Pilotagem de drones"},
+  {img:"assets/curso-fpv.jpg",t:"Formação FPV",d:"Simulador, precisão e voo em pista.",pts:["Treino em simulador","Precisão e circuitos","Preparação para provas"],req:"Curso: Formação FPV"},
+  {img:"assets/curso-robotica.jpg",t:"Robótica e STEM",d:"Construção de robôs com materiais reciclados.",pts:["Uso de materiais reciclados","Cérebros electrónicos e componentes","Programação e testes"],req:"Curso: Robótica e STEM"}
 ];
 
 $("coursesGrid").innerHTML=COURSES.map(c=>`
   <article class="card">
-    <div class="ph" style="height:150px;margin-bottom:.8rem"><img src="${c.img}" alt="" onerror="this.remove()"><span>${c.img}</span></div>
+    <div class="ph" style="height:150px;margin-bottom:.8rem"><img src="${c.img}" alt="${c.t}" onerror="this.remove()"><span>${c.img}</span></div>
     <h3>${c.t}</h3>
     <p>${c.d}</p>
+    <ul class="pts">${c.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
     <div class="card-actions">
       <button class="btn btn-sm b1" onclick="openReq('${c.req}')">Inscrever-se</button>
       <button class="btn btn-sm b2" onclick="openVideoModal('${c.t}')">Assistir vídeo</button>
@@ -766,7 +772,7 @@ async function askG(e){
 
   let r="Posso ajudar com informações sobre a CCC, cursos, serviços, ranking, vídeos e parcerias.";
   if(/contact|contat|cleiton|diretor|fundador/.test(l))r=`Para falar com Cleiton Michaque, envie um e-mail para ${EM} e solicite contacto com o diretor e fundador, ou ligue para ${PHONE_DISP}.`;
-  else if(/curso|aula|rob[oó]|recicla|certificad/.test(l))r="A CCC oferece pilotagem de drones, formação FPV, aulas personalizadas e robótica com materiais reciclados, com certificado da formação.";
+  else if(/curso|aula|rob[oó]|stem|recicla|certificad/.test(l))r="A CCC oferece pilotagem de drones, formação FPV e robótica e STEM com materiais reciclados, com certificado da formação.";
   else if(/parceir|skyview|aeroview|helena|gis|express/.test(l))r="Na secção Parcerias encontra SkyView AeroView, Helena Eventos, GIS Monitoring e CCC Express Delivery.";
   add("bot",r);
 }
