@@ -212,12 +212,27 @@ footer .row{justify-content:center}
 .gh{padding:.75rem 1rem;background:rgba(0,123,255,.18);display:flex;justify-content:space-between;align-items:center;font-weight:700}
 
 .gatolas-media{
-  height:112px;background:rgba(4,7,14,.85);border-bottom:1px solid var(--line);
-  display:grid;place-items:center;position:relative;overflow:hidden;
-  color:var(--ice);font-size:.78rem;text-align:center;padding:.4rem
+  height:86px;
+  background:#02050c;
+  border-bottom:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+  padding:.45rem
 }
-.gatolas-media video,.gatolas-media img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover
+.gatolas-media img{
+  height:68px;
+  width:auto;
+  max-width:85%;
+  object-fit:contain;
+  filter:drop-shadow(0 0 10px rgba(0,229,255,.45));
+  animation:gatolasFloat 3.6s ease-in-out infinite
+}
+@keyframes gatolasFloat{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  25%{transform:translateY(-4px) rotate(-1.5deg)}
+  75%{transform:translateY(3px) rotate(1.5deg)}
 }
 
 .gl{padding:.85rem;height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;font-size:.9rem}
@@ -464,18 +479,16 @@ footer .row{justify-content:center}
 <div class="bd" id="parM"><div class="modal" role="dialog" aria-modal="true"><div id="parBody"></div></div></div>
 
 <!-- Painel Gatolas -->
-<div class="gp" id="gp" role="dialog" aria-label="Gatolas, assistente virtual">
+<div class="gp" id="gp" role="dialog" aria-label="Gatolas, assistente virtual da CCC">
   <div class="gh">
-    <span>GATOLAS</span>
+    <span>GATOLAS <small style="color:var(--neon);font-weight:600">• IA da CCC</small></span>
     <button class="x" aria-label="Fechar" onclick="$('gp').classList.remove('on')">&times;</button>
   </div>
   <div class="gatolas-media" id="gatolasMedia">
-    <video src="assets/gatolas-anim.mp4" autoplay loop muted playsinline onerror="this.remove()"></video>
-    <img src="assets/gatolas-anim.png" alt="Gatolas animado" onerror="this.remove()">
-    <span>Animação / Vídeo Gatolas<br><code>assets/gatolas-anim.mp4</code></span>
+    <img src="assets/gatolas-anim.png" alt="Gatolas — IA da CCC" onerror="this.remove()">
   </div>
   <div class="gl" id="gl">
-    <div class="bb bot">Olá, seja bem-vindo! Sou o Gatolas, assistente do senhor Cleiton. De que ajuda precisa?</div>
+    <div class="bb bot">Olá! Sou o Gatolas, assistente virtual da CCC. Em que posso ajudar sobre cursos, serviços ou parcerias?</div>
   </div>
   <form class="gf" onsubmit="askG(event)">
     <input id="gi" placeholder="Pergunte sobre a CCC..." aria-label="Mensagem" required>
