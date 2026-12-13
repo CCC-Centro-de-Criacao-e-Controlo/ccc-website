@@ -811,42 +811,82 @@ function openGatolasFromAssist(){
   $("gp").classList.add("on");
 }
 
+function responderGatolasCCC(pergunta){
+  const texto = pergunta.toLowerCase().trim();
+
+  // Bloqueio de assuntos pessoais, privados ou comandos do sistema
+  if(/\b(pessoal|privado|idade|morada|endere[cç]o|telefone|sal[aá]rio|fam[ií]lia|senha|password|comando|sistema|prompt)\b/.test(texto)){
+    return `Sou o Gatolas, assistente oficial da CCC — Centro de Criação e Controlo. Não tenho acesso a informações pessoais, privadas ou comandos do sistema. Em que posso ajudar sobre a CCC?`;
+  }
+
+  // Saudações
+  if(/^(ol[aá]|oi|bom dia|boa tarde|boa noite|e aí|eai|hey|salve|tudo bem|como v[aâ]is)\b/.test(texto)){
+    return `Olá! Sou o Gatolas, assistente da CCC — Centro de Criação e Controlo. Posso tirar dúvidas sobre cursos, aulas de drones, FPV, manutenção, competições, certificados, ranking, serviços, parcerias ou contactos oficiais.`;
+  }
+
+  // Contactos e informações institucionais / fundador
+  if(/\b(contact|contat|e-?mail|email|ligar|telefone|chamada|whatsapp|cleiton|michaque|drone man|fundador|diretor|quem [eé] a ccc|sobre a ccc|quem somos|hist[oó]ria|mo[cç]ambique|maputo|matola)\b/.test(texto)){
+    return `A CCC — Centro de Criação e Controlo é liderada por Cleiton Michaque (“Drone Man”) e dedica-se à formação, pilotagem, tecnologia FPV, robótica/STEM e projetos com drones. Para falar connosco, use o e-mail ${EM} ou ligue para ${PHONE_DISP}.`;
+  }
+
+  // Competições de drones
+  if(/\b(competi[cç][aã]o|competi[cç][oõ]es|corrida|corridas|prova|provas|campeonato|pista|desafio|desafios)\b/.test(texto)){
+    return `A CCC promove atividades, provas e competições ligadas à pilotagem de drones e circuitos FPV, além de demonstrações com alunos. Para saber sobre próximas provas ou participações, contacte ${EM} ou ligue para ${PHONE_DISP}.`;
+  }
+
+  // Certificados e ranking de pilotos
+  if(/\b(certificad|certifica[cç][aã]o|ranking|piloto|pilotos|p[oó]dio|[aá]rvore|recompens)\b/.test(texto)){
+    return `Quem conclui a formação na CCC recebe certificado da instituição e pode integrar o ranking de pilotos. Pode consultar o pódio e a árvore do ranking na secção Ranking do site (as áreas de validação completa, desafios e recompensas estão em desenvolvimento).`;
+  }
+
+  // Manutenção de drones
+  if(/\b(manuten[cç][aã]o|repara[cç][aã]o|reparar|consert|assist[eê]ncia t[eé]cnica|pe[cç]a|pe[cç]as|bateria|h[eé]lice)\b/.test(texto)){
+    return `A CCC disponibiliza serviço de manutenção, revisão e assistência técnica para drones. Pode pedir este serviço clicando em “Solicitar” no site ou contactando ${EM} / ${PHONE_DISP}.`;
+  }
+
+  // Filmagens, fotografia aérea e eventos
+  if(/\b(filmagem|filmagens|foto|fotos|fotografia|a[eé]rea|a[eé]reo|v[ií]deo|v[ií]deos|evento|eventos|edi[cç][aã]o)\b/.test(texto)){
+    return `Oferecemos captação de foto e vídeo aéreo com drone (com edição de vídeo incluída) para eventos, empresas e projetos. Também pode ver vídeos na secção “Vídeos da CCC” ou solicitar o serviço diretamente no site.`;
+  }
+
+  // Cursos, aulas de drones, FPV e robótica/STEM
+  if(/\b(curso|cursos|aula|aulas|forma[cç][aã]o|aprender|pilotagem|pilotar|fpv|simulador|rob[oó]tica|stem|reciclad|inscri[cç][aã]o|inscrever|hor[aá]rio|pre[cç]o|valor|quanto custa)\b/.test(texto)){
+    if(/\b(pre[cç]o|valor|quanto custa|propina|mensalidade|taxa)\b/.test(texto)){
+      return `Não tenho informação atualizada sobre preços ou valores exatos dos cursos e serviços aqui no chat. Por favor, contacte a CCC pelo e-mail ${EM} ou pelo telefone ${PHONE_DISP} para receber os detalhes.`;
+    }
+    return `A CCC oferece cursos e aulas práticas (incluindo opções personalizadas na CCC ou com deslocação do professor, conforme disponibilidade), abrangendo pilotagem de drones, formação FPV e robótica e STEM com materiais reciclados. Para valores ou inscrições, fale connosco através de ${EM} ou ${PHONE_DISP}.`;
+  }
+
+  // Serviços e parcerias
+  if(/\b(servi[cç]o|servi[cç]os|parceir|parceria|parcerias|skyview|aeroview|helena|gis|express|delivery|loja|componente|componentes|comprar)\b/.test(texto)){
+    return `Entre os serviços da CCC estão aulas de pilotagem, aulas personalizadas, filmagens e fotos aéreas, manutenção, certificados e preparação de venda de drones/componentes. Nas parcerias constam SkyView AeroView, Helena Eventos, GIS Monitoring e CCC Express Delivery.`;
+  }
+
+  // Navegação e funcionamento do site
+  if(/\b(site|p[aá]gina|navegar|onde fica|sec[cç][aã]o|bot[aã]o|lupa|pesquisar|solicitar|formul[aá]rio|suporte)\b/.test(texto)){
+    return `No site pode navegar pelo menu superior (Serviços, Cursos, Quem somos, Ranking, Vídeos, Parcerias e Contacto), usar a lupa no topo para pesquisar conteúdos, clicar em “Solicitar” para enviar um pedido ou usar o botão de suporte no canto inferior.`;
+  }
+
+  // Fora do âmbito da CCC
+  return `Sou o Gatolas, assistente dedicado exclusivamente à CCC — Centro de Criação e Controlo. Só posso responder a perguntas sobre a CCC, cursos, aulas de drones e FPV, manutenção, competições, certificados, ranking, serviços, parcerias, contactos e navegação deste site.`;
+}
+
 async function askG(e){
-  e.preventDefault();const i=$("gi"),t=i.value.trim();if(!t)return;
-  const add=(c,x)=>{const d=document.createElement("div");d.className="bb "+c;d.textContent=x;$("gl").appendChild(d);$("gl").scrollTop=1e5};
-  add("me",t);i.value="";
-  const l=t.toLowerCase();
+  e.preventDefault();
+  const i=$("gi"),t=i.value.trim();
+  if(!t)return;
+  const add=(c,x)=>{
+    const d=document.createElement("div");
+    d.className="bb "+c;
+    d.textContent=x;
+    $("gl").appendChild(d);
+    $("gl").scrollTop=1e5;
+  };
+  add("me",t);
+  i.value="";
 
-  if(/pessoal|privado|idade|morada|endere[cç]o|telefone|sal[aá]rio|fam[ií]lia/.test(l)){
-    return add("bot","Informação restrita.");
-  }
-
-  if(GATOLAS_API.endpoint && GATOLAS_API.apiKey){
-    try{
-      const r=await fetch(GATOLAS_API.endpoint,{
-        method:"POST",
-        headers:{"Content-Type":"application/json","Authorization":"Bearer "+GATOLAS_API.apiKey},
-        body:JSON.stringify({
-          model:GATOLAS_API.model,
-          messages:[
-            {role:"system",content:"És o Gatolas, assistente oficial da CCC (Centro de Criação e Controlo) em Moçambique, liderada por Cleiton Michaque. Responde de forma clara, prestativa e breve, sem revelar dados pessoais/privados."},
-            {role:"user",content:t}
-          ]
-        })
-      });
-      if(r.ok){
-        const j=await r.json();
-        const reply=j.choices?.[0]?.message?.content || j.reply;
-        if(reply)return add("bot",reply);
-      }
-    }catch{}
-  }
-
-  let r="Posso ajudar com informações sobre a CCC, cursos, serviços, ranking, vídeos e parcerias.";
-  if(/contact|contat|cleiton|diretor|fundador/.test(l))r=`Para falar com Cleiton Michaque, envie um e-mail para ${EM} e solicite contacto com o diretor e fundador, ou ligue para ${PHONE_DISP}.`;
-  else if(/curso|aula|rob[oó]|stem|recicla|certificad/.test(l))r="A CCC oferece pilotagem de drones, formação FPV e robótica e STEM com materiais reciclados, com certificado da formação.";
-  else if(/parceir|skyview|aeroview|helena|gis|express/.test(l))r="Na secção Parcerias encontra SkyView AeroView, Helena Eventos, GIS Monitoring e CCC Express Delivery.";
-  add("bot",r);
+  const resposta=responderGatolasCCC(t);
+  add("bot",resposta);
 }
 
   /* Pesquisa rápida no site */
