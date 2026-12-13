@@ -887,6 +887,9 @@ async function askG(e){
 
   const resposta=responderGatolasCCC(t);
   add("bot",resposta);
+  if(typeof window.guardarConversaGatolas==="function"){
+    window.guardarConversaGatolas(t,resposta);
+  }
 }
 
   /* Pesquisa rápida no site */
@@ -1000,9 +1003,53 @@ function renderSearch(raw){
         ${it.req?`<button type="button" class="btn btn-sm b1" onclick="closeM('searchM');openReq('${it.req}')">Solicitar / Inscrever-se</button>`:""}
       </div>
     </div>
-  `).join("");
+    `).join("");
 }
   
 </script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCF3Jv6zEc11qaW-Jyji3U5I7Gu0m6EJ2o",
+    authDomain: "ccc-website-69d86.firebaseapp.com",
+    projectId: "ccc-website-69d86",
+    storageBucket: "ccc-website-69d86.firebasestorage.app",
+    messagingSenderId: "590886059299",
+    appId: "1:590886059299:web:7e4d1ca465c437be0c2096",
+    measurementId: "G-ZEB9M2FB9V"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Identificador anónimo da sessão (persiste na sessão do navegador)
+  let sessionId = sessionStorage.getItem("ccc_gatolas_session");
+  if (!sessionId) {
+    sessionId = "sess_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+    sessionStorage.setItem("ccc_gatolas_session", sessionId);
+  }
+
+  // Identificador da conversa atual
+  const conversationId = "conv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+
+  // Função global para guardar cada pergunta e resposta na coleção CONVERSAS_GATOLAS_CCC
+  window.guardarConversaGatolas = async function(pergunta, resposta) {
+    try {
+      await addDoc(collection(db, "CONVERSAS_GATOLAS_CCC"), {
+        pergunta: pergunta,
+        resposta: resposta,
+        criadoEm: serverTimestamp(),
+        conversationId: conversationId,
+        sessionId: sessionId
+      });
+    } catch (err) {
+      console.error("Erro ao guardar conversa no Firestore:", err);
+    }
+  };
+</script>
+
 </body>
 </html>
