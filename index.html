@@ -589,6 +589,8 @@ footer .row{justify-content:center}
   </button>
 </div>
 
+  <script src="produtos.js"></script>
+
 <script>
 const $=id=>document.getElementById(id);
 const EM="cccclubededronesfpvmocambique@gmail.com";
@@ -639,7 +641,7 @@ const SERVICES=[
   {i:"wrench",t:"Manutenção de drones",d:"Reparação, revisão e assistência técnica ao seu drone.",cta:"Solicitar",req:"Manutenção de drones"},
   {i:"calendar",t:"Aulas à sua medida",d:"Escolha os dias e as horas. As aulas podem ser na CCC ou o professor vai ter consigo.",cta:"Solicitar",req:"Aulas personalizadas"},
   {i:"cert",t:"Certificado de piloto",d:"Quem conclui a formação recebe o certificado da CCC e entra no ranking de pilotos.",cta:"Ver ranking",href:"#ranking"},
-  {i:"shop",t:"Drones e componentes",d:"Venda de drones e componentes. Estamos a preparar.",soon:true}
+  {i:"shop",t:"Drones e componentes",d:"Drones e DJI, baterias, hélices e acessórios selecionados com acesso direto à loja.",cta:"Ver loja",href:"loja.html",shop:true}
 ];
 
 $("servicesGrid").innerHTML=SERVICES.map(s=>`
@@ -649,8 +651,8 @@ $("servicesGrid").innerHTML=SERVICES.map(s=>`
     ${s.soon?'<span class="tag">Em breve</span>':""}
     <p>${s.d}</p>
     <div class="card-actions">
-      ${s.href?`<a class="btn btn-sm b2" href="${s.href}">${s.cta}</a>`:s.req?`<button class="btn btn-sm b1" onclick="openReq('${s.req}')">${s.cta}</button>`:""}
-      ${!s.soon?`<button class="btn btn-sm b2" onclick="openVideoModal('${s.t}')">Assistir vídeo</button>`:""}
+    ${s.href?`<a class="btn btn-sm ${s.shop?"b1":"b2"}" href="${s.href}">${s.cta}</a>`:s.req?`<button class="btn btn-sm b1" onclick="openReq('${s.req}')">${s.cta}</button>`:""}
+    ${!s.soon&&!s.shop?`<button class="btn btn-sm b2" onclick="openVideoModal('${s.t}')">Assistir vídeo</button>`:""}
     </div>
   </article>
 `).join("");
@@ -910,10 +912,11 @@ async function askG(e){
 }
 
   /* Pesquisa rápida no site */
-const SEARCH_PICKS=["Aulas de drones","FPV","Robótica","Manutenção","Ranking","SkyView"];
+const SEARCH_PICKS=["Aulas de drones","FPV","Robótica","Manutenção","Ranking","SkyView","Loja"];
 $("searchPicks").innerHTML=SEARCH_PICKS.map(q=>
   `<button type="button" class="pick-btn" onclick="setSearchQuery('${q}')">${q}</button>`
 ).join("");
+
 
 function buildSearchIndex(){
   const items=[];
@@ -926,7 +929,17 @@ function buildSearchIndex(){
       href:s.href||"#servicos",
       req:s.req||""
     }));
+      items.push({cat:"Loja",title:"Loja de drones e componentes",desc:"Drones e DJI, baterias, hélices e acessórios na página da loja.",keywords:"loja comprar compra drones drone dji baterias bateria helices hélices acessorios acessórios aliexpress amazon componentes",href:"loja.html",cta:"Abrir loja"});
+  if(typeof LOJA_CATEGORIAS!=="undefined"){
+    LOJA_CATEGORIAS.filter(c=>c[0]!=="todos").forEach(c=>items.push({cat:"Loja",title:c[1],desc:`Ver ${c[1]} na loja da CCC.`,keywords:`${c[1]} ${c[0]} loja comprar`,href:`loja.html?cat=${c[0]}`,cta:"Ver na loja"}));
   }
+  if(typeof LOJA_PRODUTOS!=="undefined"){
+    LOJA_PRODUTOS.forEach(p=>items.push({cat:"Loja",title:p.nome,desc:p.desc,keywords:`${p.nome} ${p.desc} ${p.cat} loja comprar produto`,href:`loja.html?q=${encodeURIComponent(p.nome)}`,cta:"Ver na loja"}));
+  }
+
+  return items;
+  }
+  
   if(typeof COURSES!=="undefined"){
     COURSES.forEach(c=>items.push({
       cat:"Curso",
@@ -976,6 +989,8 @@ function goSearchTarget(idx){
   if(!it)return;
   if(it.parKey && typeof openPar==="function"){
     openPar(it.parKey);
+  }else if(it.href&&/\.html/.test(it.href)){
+    location.href=it.href;
   }else if(it.href){
     location.hash=it.href;
   }
@@ -1016,7 +1031,7 @@ function renderSearch(raw){
       </div>
       <p class="sr-desc">${it.desc}</p>
       <div class="card-actions" style="margin-top:.35rem">
-        <button type="button" class="btn btn-sm b2" onclick="goSearchTarget(${idx})">Ver na página</button>
+        <button type="button" class="btn btn-sm b2" onclick="goSearchTarget(${idx})">${it.cta||"Ver na página"}</button>
         ${it.req?`<button type="button" class="btn btn-sm b1" onclick="closeM('searchM');openReq('${it.req}')">Solicitar / Inscrever-se</button>`:""}
       </div>
     </div>
