@@ -868,17 +868,26 @@ function responderGatolasCCC(pergunta){
     return `Oferecemos captação de foto e vídeo aéreo com drone (com edição de vídeo incluída) para eventos, empresas e projetos. Também pode ver vídeos na secção “Vídeos da CCC” ou solicitar o serviço diretamente no site.`;
   }
 
-  // Cursos, aulas de drones, FPV e robótica/STEM
-  if(/\b(curso|cursos|aula|aulas|forma[cç][aã]o|aprender|pilotagem|pilotar|fpv|simulador|rob[oó]tica|stem|reciclad|inscri[cç][aã]o|inscrever|hor[aá]rio|pre[cç]o|valor|quanto custa)\b/.test(texto)){
-    if(/\b(pre[cç]o|valor|quanto custa|propina|mensalidade|taxa)\b/.test(texto)){
-      return `Não tenho informação atualizada sobre preços ou valores exatos dos cursos e serviços aqui no chat. Por favor, contacte a CCC pelo e-mail ${EM} ou pelo telefone ${PHONE_DISP} para receber os detalhes.`;
+  // Loja CCC, compras, modelos, baterias, peças, ferramentas, campo, pagamento e preços
+  if(/\b(loja|comprar|compra|compras|venda|vendas|vendem|vende|vender|stock|estoque|encomenda|encomendar|entrega|envio|frete|pagamento|pagar|m-?pesa|e-?mola|cart[aã]o|visa|link|afiliado|componente|componentes|pe[cç]a|pe[cç]as|acess[oó]rio|acess[oó]rios|dji|mini 2|mini 3|mini 4k|e99|e88|yl19|p7 max|xt606|z906|s159|brushless|gps|quadcopter|quadric[oó]ptero|whoop|tinywhoop|cinewhoop|r[aá]dio|radiomaster|pocket|frsky|taranis|comando|controle|controlo|[oó]culos|goggles|eachine|ev800d|fatshark|bateria|baterias|bataria|batarias|lipo|li-?ion|mah|carregador|xt60|xt30|1s|2s|3s|4s|6s|c[eé]lula|c[eé]lulas|h[eé]lice|h[eé]lices|elice|elices|propeller|motor|motores|esc|vtx|antena|solda|ferro de solda|estanho|fluxo|chave|chaves|ferramenta|ferramentas|cadeira|mochila|mala|moeda|d[oó]lar|dolares|usd|metical|meticais|mzn|mt|aliexpress|pre[cç]o|pre[cç]os|valor|valores|quanto custa|quanto fica|quanto sai|quanto [eé]|custa|custo|or[cç]amento|barato|baratinho|acess[ií]vel|caro)\b/.test(texto)){
+    if(/\b(pagar|pagamento|m-?pesa|e-?mola|cart[aã]o|visa|entrega|envio|frete|encomenda|encomendar|afiliado)\b/.test(texto)){
+      return `As compras são concluídas diretamente na plataforma parceira (AliExpress) através dos botões “Comprar” na página da Loja (Serviços → “Drones e componentes” → “Ver loja”). Lá pode conferir os métodos de pagamento, prazos e condições de envio atualizados para a sua região.`;
     }
-    return `A CCC oferece cursos e aulas práticas (incluindo opções personalizadas na CCC ou com deslocação do professor, conforme disponibilidade), abrangendo pilotagem de drones, formação FPV e robótica e STEM com materiais reciclados. Para valores ou inscrições, fale connosco através de ${EM} ou ${PHONE_DISP}.`;
+    if(/\b(pre[cç]o|pre[cç]os|valor|valores|quanto custa|quanto fica|quanto sai|quanto [eé]|custa|custo|or[cç]amento|barato|baratinho|acess[ií]vel|caro|moeda|d[oó]lar|dolares|usd|metical|meticais|mzn|mt)\b/.test(texto)){
+      return `Os preços dos drones, baterias, rádios, óculos, ferramentas e acessórios variam e mudam com frequência nas lojas parceiras, por isso não há um valor fixo garantido aqui no chat. Dirija-se à página da Loja (em Serviços → “Drones e componentes” → “Ver loja”, ou pesquisando “Loja” na lupa) para ver os itens disponíveis, alternar entre USD ($) e Metical (MT) e abrir o link de compra correspondente.`;
+    }
+    if(/\b(iniciante|iniciantes|come[cç]ar|primeiro drone|aprender a voar)\b/.test(texto)){
+      return `Se procura um drone para iniciantes ou para começar a praticar, dirija-se à página da Loja (em Serviços → “Drones e componentes” → “Ver loja”, ou pesquise “Loja” na lupa). Lá encontra opções para iniciantes como E88, E99 e YL19, além de modelos com maior estabilidade e DJI, com preços que podem mudar na loja parceira.`;
+    }
+    return `A CCC tem uma página de Loja para compra de drones e equipamentos (acesse em Serviços → “Drones e componentes” → “Ver loja”, ou pesquise “Loja” na lupa). Lá encontra drones DJI, modelos para iniciantes (E88, E99, YL19), drones brushless/GPS, rádios (RadioMaster Pocket, FrSky Taranis), óculos box (Eachine EV800D, FatShark), baterias divididas por células (1S, 2S, 3S, 4S e 6S), hélices, material de solda/ferramentas e itens de campo como cadeira dobrável e mochila. Como os preços mudam, vale conferir diretamente na loja.`;
   }
 
-  // Loja CCC (drones, peças, baterias 1S-6S, rádios, óculos, solda e campo)
-  if(/\b(loja|comprar|compra|compras|componente|componentes|dji|mini 2|mini 3|mini 4k|e99|e88|yl19|p7 max|xt606|z906|s159|brushless|gps|r[aá]dio|radiomaster|pocket|frsky|taranis|[oó]culos|eachine|ev800d|fatshark|bateria|baterias|1s|2s|3s|4s|6s|c[eé]lula|c[eé]lulas|h[eé]lice|h[eé]lices|solda|ferro de solda|estanho|fluxo|chave|chaves|cadeira|mochila|mala|moeda|d[oó]lar|usd|metical|mzn|aliexpress)\b/.test(texto)){
-    return `A CCC tem agora a página da Loja (acesse em Serviços → “Drones e componentes” → “Ver loja”, ou pesquise “Loja” na lupa). Lá encontra drones DJI (Mini 2, Mini 3, Mini 4K), modelos iniciantes (E88, E99, YL19), drones brushless/GPS (P7 Max, XT606 Max, Z906, S159), rádios (RadioMaster Pocket, FrSky Taranis), óculos box (Eachine EV800D, FatShark), baterias organizadas por células (1S, 2S, 3S, 4S e 6S), hélices, material de solda/ferramentas e artigos de campo como cadeira dobrável e mochila. Pode filtrar por categoria, faixa de preço e alternar entre USD ($) e Metical (MT).`;
+  // Cursos, aulas de drones, FPV e robótica/STEM
+  if(/\b(curso|cursos|aula|aulas|forma[cç][aã]o|aprender|pilotagem|pilotar|fpv|simulador|rob[oó]tica|stem|reciclad|inscri[cç][aã]o|inscrever|hor[aá]rio|propina|mensalidade|taxa)\b/.test(texto)){
+    if(/\b(propina|mensalidade|taxa|pre[cç]o do curso|valor do curso|quanto custa o curso)\b/.test(texto)){
+      return `Para informações atualizadas sobre valores ou condições dos cursos e aulas, contacte a CCC pelo e-mail ${EM} ou pelo telefone ${PHONE_DISP}.`;
+    }
+    return `A CCC oferece cursos e aulas práticas (com opções presenciais ou personalizadas, conforme disponibilidade), abrangendo pilotagem de drones, formação FPV e robótica e STEM com materiais reciclados. Para inscrições ou detalhes, contacte ${EM} ou ${PHONE_DISP}.`;
   }
 
   // Serviços e parcerias
@@ -963,7 +972,15 @@ function buildSearchIndex(){
     {cat:"Secção",title:"Contacto",desc:`E-mail ${EM} e telefone ${PHONE_DISP}.`,keywords:"contacto email telefone ligar cleiton",href:"#contacto"}
   );
 
-  items.push({cat:"Loja",title:"Loja de drones e componentes",desc:"Drones DJI, E99, E88, rádios, óculos FPV, solda, baterias, hélices e acessórios.",keywords:"loja comprar compra drones drone dji e99 e88 s159 p7 max baterias bateria helices hélices solda radio frsky eachine fatshark cadeira aliexpress amazon",href:"loja.html",cta:"Abrir loja"});
+   items.push({
+    cat:"Loja",
+    title:"Loja de drones e componentes",
+    desc:"Drones DJI, opções para iniciantes (E88, E99, YL19), brushless, rádios, óculos FPV, baterias 1S–6S, hélices, solda e campo.",
+    keywords:"loja comprar compra compras drones drone iniciante iniciantes dji mini e99 e88 yl19 s159 p7 max baterias bateria 1s 2s 3s 4s 6s helices hélices solda radio radiomaster pocket frsky eachine fatshark cadeira preco precos valor",
+    href:"loja.html",
+    cta:"Abrir loja"
+  });
+
   if(typeof LOJA_CATEGORIAS!=="undefined"){
     LOJA_CATEGORIAS.filter(c=>c[0]!=="todos").forEach(c=>items.push({cat:"Loja",title:c[1],desc:`Ver ${c[1]} na loja da CCC.`,keywords:`${c[1]} ${c[0]} loja comprar`,href:`loja.html?cat=${c[0]}`,cta:"Ver na loja"}));
   }
