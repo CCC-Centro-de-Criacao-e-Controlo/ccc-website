@@ -139,7 +139,7 @@
     function renderCats() {
       const cats = typeof LOJA_CATEGORIAS !== "undefined"
         ? LOJA_CATEGORIAS
-        : [["todos", "Todos"], ["drones", "Drones & DJI"], ["baterias", "Baterias"], ["helices", "Hélices"], ["acessorios", "Acessórios"]];
+        : [["todos", "Todos"], ["dji", "DJI"], ["drones", "Outros Drones"], ["baterias", "Baterias"], ["helices", "Hélices"], ["acessorios", "Acessórios"]];
 
       $("catsBox").innerHTML = cats.map(([slug, nome]) =>
         `<button type="button" class="cat-btn ${catAtual === slug ? "on" : ""}" onclick="setCat('${slug}')">${nome}</button>`
@@ -169,8 +169,8 @@
       }
 
       $("lojaGrid").innerHTML = filtrados.map(item => {
-        const temAli = item.aliUrl && !item.aliUrl.startsWith("COLE_AQUI_");
-        const temAmz = item.amzUrl && !item.amzUrl.startsWith("COLE_AQUI_");
+        const temAli = item.aliUrl && !item.aliUrl.startsWith("COLE_LINK_");
+        const temAmz = item.amzUrl && !item.amzUrl.startsWith("COLE_LINK_");
         return `
           <article class="card">
             <div class="ph">
@@ -182,9 +182,11 @@
             <div class="price">${item.preco}</div>
             <p>${item.desc}</p>
             <div class="actions">
-              <a class="btn btn-sm b1" href="${temAli ? item.aliUrl : "#"}" target="_blank" rel="nofollow sponsored noopener">
-                ${temAli ? "Comprar no AliExpress" : "Link AliExpress em breve"}
-              </a>
+              ${
+                temAli
+                  ? `<a class="btn btn-sm b1" href="${item.aliUrl}" target="_blank" rel="nofollow sponsored noopener">Ver ${item.nome} no AliExpress</a>`
+                  : `<span class="btn btn-sm b2" style="opacity:.75;cursor:default">Adicionar link: ${item.nome}</span>`
+              }
               ${temAmz ? `<a class="btn btn-sm b2" href="${item.amzUrl}" target="_blank" rel="nofollow sponsored noopener">Ver na Amazon</a>` : ""}
             </div>
           </article>
@@ -200,5 +202,3 @@
     renderCats();
     renderProdutos();
   </script>
-</body>
-</html>
