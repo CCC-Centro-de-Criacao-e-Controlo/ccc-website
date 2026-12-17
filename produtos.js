@@ -1,7 +1,8 @@
 /* Dados da Loja CCC (Afiliados: AliExpress / Amazon) */
 const LOJA_CATEGORIAS = [
   ["todos", "Todos"],
-  ["drones", "Drones & DJI"],
+  ["dji", "DJI"],
+  ["drones", "Outros Drones"],
   ["baterias", "Baterias"],
   ["helices", "Hélices"],
   ["acessorios", "Acessórios"]
@@ -9,36 +10,47 @@ const LOJA_CATEGORIAS = [
 
 const LOJA_PRODUTOS = [
   {
-    id: "dji-drone-camera",
-    cat: "drones",
-    catNome: "Drones & DJI",
-    img: "assets/loja-drone-dji.jpg",
-    nome: "Drone Estabilizado / Linha DJI",
-    preco: "Ver preço na loja parceira",
-    desc: "Ideal para captação de imagem aérea estável, viagens e aprendizagem prática.",
-    aliUrl: "COLE_AQUI_SEU_LINK_ALIEXPRESS_DRONE",
+    id: "dji-mini-2",
+    cat: "dji",
+    catNome: "DJI",
+    img: "assets/loja-dji-mini-2.jpg",
+    nome: "DJI Mini 2",
+    preco: "Ver preço no AliExpress",
+    desc: "Modelo compacto e leve, excelente para viagens, filmagens aéreas e treino com estabilização.",
+    aliUrl: "COLE_LINK_AFILIADO_DJI_MINI_2",
     amzUrl: ""
   },
   {
-    id: "drone-iniciante",
+    id: "dji-mini-4k-ou-3",
+    cat: "dji",
+    catNome: "DJI",
+    img: "assets/loja-dji-serie-mini.jpg",
+    nome: "DJI Série Mini (Mini 3 / Mini 4K)",
+    preco: "Ver preço no AliExpress",
+    desc: "Opção da linha DJI para captura de vídeo estável e boa portabilidade.",
+    aliUrl: "COLE_LINK_AFILIADO_DJI_MINI_SERIE",
+    amzUrl: ""
+  },
+  {
+    id: "drone-iniciante-gps",
     cat: "drones",
-    catNome: "Drones & DJI",
+    catNome: "Outros Drones",
     img: "assets/loja-drone-iniciante.jpg",
-    nome: "Drone para Iniciantes com Câmara",
-    preco: "Ver preço na loja parceira",
-    desc: "Opção acessível para treinar controlo básico e primeiros voos.",
-    aliUrl: "COLE_AQUI_SEU_LINK_ALIEXPRESS_INICIANTE",
+    nome: "Drone Iniciante com Câmara",
+    preco: "Ver preço no AliExpress",
+    desc: "Alternativa acessível para primeiros voos e aprendizagem do controlo básico.",
+    aliUrl: "COLE_LINK_AFILIADO_DRONE_INICIANTE",
     amzUrl: ""
   },
   {
-    id: "baterias-carregador",
+    id: "baterias-drone",
     cat: "baterias",
     catNome: "Baterias",
     img: "assets/loja-baterias.jpg",
-    nome: "Baterias Extra e Carregador",
-    preco: "Ver preço na loja parceira",
-    desc: "Mais tempo de voo e carregamento prático para sessões de treino e trabalho.",
-    aliUrl: "COLE_AQUI_SEU_LINK_ALIEXPRESS_BATERIAS",
+    nome: "Baterias Extra para Drone",
+    preco: "Ver preço no AliExpress",
+    desc: "Baterias adicionais para prolongar o tempo de voo nas sessões práticas.",
+    aliUrl: "COLE_LINK_AFILIADO_BATERIAS",
     amzUrl: ""
   },
   {
@@ -46,21 +58,21 @@ const LOJA_PRODUTOS = [
     cat: "helices",
     catNome: "Hélices",
     img: "assets/loja-helices.jpg",
-    nome: "Hélices de Reposição",
-    preco: "Ver preço na loja parceira",
-    desc: "Pares de hélices sobressalentes para substituição rápida quando necessário.",
-    aliUrl: "COLE_AQUI_SEU_LINK_ALIEXPRESS_HELICES",
+    nome: "Hélices de Reposição (Pares)",
+    preco: "Ver preço no AliExpress",
+    desc: "Hélices sobressalentes para troca rápida em caso de desgaste ou toque no solo.",
+    aliUrl: "COLE_LINK_AFILIADO_HELICES",
     amzUrl: ""
   },
   {
-    id: "acessorios-transporte",
+    id: "acessorios-mala-protetor",
     cat: "acessorios",
     catNome: "Acessórios",
     img: "assets/loja-acessorios.jpg",
-    nome: "Malas, Protetores e Acessórios",
-    preco: "Ver preço na loja parceira",
-    desc: "Proteção, transporte e acessórios úteis para o dia a dia com drones.",
-    aliUrl: "COLE_AQUI_SEU_LINK_ALIEXPRESS_ACESSORIOS",
+    nome: "Bolsa de Transporte e Acessórios",
+    preco: "Ver preço no AliExpress",
+    desc: "Proteção e organização para transportar drone, comando, baterias e cabos.",
+    aliUrl: "COLE_LINK_AFILIADO_ACESSORIOS",
     amzUrl: ""
   }
 ];
