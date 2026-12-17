@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Loja — CCC Centro de Criação e Controlo</title>
-  <meta name="description" content="Drones DJI, E99, E88, brushless, rádios, óculos FPV, solda, baterias, hélices e equipamentos de campo.">
+  <meta name="description" content="Loja da CCC — Centro de Criação e Controlo.">
   <link rel="icon" type="image/png" sizes="192x192" href="/logo-ccc.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@
       padding:.58rem 1rem;border-radius:9px;font:600 .88rem Inter,sans-serif;
       cursor:pointer;border:1px solid transparent;text-decoration:none;transition:.2s var(--ease)
     }
-    .btn-sm{padding:.48rem .8rem;font-size:.84rem}
+    .btn-sm{padding:.5rem .85rem;font-size:.86rem}
     .b1{background:var(--el);color:#fff}
     .b1:hover{background:#1b88ff}
     .b2{background:rgba(10,19,38,.78);border-color:var(--line);color:var(--w)}
@@ -49,34 +49,42 @@
     }
     h1{font-size:clamp(1.9rem,3.5vw,2.6rem);line-height:1.1}
     .lead{color:var(--mut);font-size:.94rem}
-    .search-inline{display:flex;gap:.5rem;align-items:center;min-width:260px;flex:0 1 360px}
+    .top-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+    .curr-switch{display:flex;gap:.35rem;background:rgba(10,19,38,.85);padding:.25rem;border-radius:9px;border:1px solid var(--line)}
+    .curr-btn{
+      background:transparent;border:none;color:var(--mut);padding:.36rem .7rem;
+      border-radius:7px;font-weight:700;font-size:.82rem;cursor:pointer
+    }
+    .curr-btn.on{background:var(--el);color:#fff}
+    .search-inline{min-width:240px;flex:1 1 280px}
     .search-inline input,.sidebar input,.sidebar select{
-      width:100%;padding:.56rem .8rem;border-radius:8px;border:1px solid var(--line);
-      background:var(--navy);color:var(--w);font:inherit;font-size:.92rem
+      width:100%;padding:.55rem .78rem;border-radius:8px;border:1px solid var(--line);
+      background:var(--navy);color:var(--w);font:inherit;font-size:.9rem
     }
 
-    /* Layout estilo AliExpress: barra esquerda + grelha de produtos à direita */
-    .shop-layout{display:grid;grid-template-columns:260px 1fr;gap:1.4rem;align-items:start}
+    .shop-layout{display:grid;grid-template-columns:265px 1fr;gap:1.4rem;align-items:start}
     .sidebar{
       position:sticky;top:76px;background:var(--panel);border:1px solid var(--line);
-      border-radius:12px;padding:1.1rem;display:flex;flex-direction:column;gap:1.15rem
+      border-radius:12px;padding:1.1rem;display:flex;flex-direction:column;gap:1.1rem
     }
-    .side-group h3{font-size:1.05rem;color:var(--ice);margin-bottom:.55rem;border-bottom:1px solid rgba(125,211,252,.12);padding-bottom:.25rem}
-    .cat-list{display:flex;flex-direction:column;gap:.32rem}
-    .cat-btn{
+    .side-group h3{font-size:1.05rem;color:var(--ice);margin-bottom:.5rem;border-bottom:1px solid rgba(125,211,252,.12);padding-bottom:.25rem}
+    .cat-list,.cell-list{display:flex;flex-direction:column;gap:.3rem}
+    .cat-btn,.cell-btn{
       text-align:left;background:transparent;border:1px solid transparent;color:#cfd9e6;
-      border-radius:7px;padding:.42rem .65rem;font-size:.88rem;cursor:pointer;transition:.16s
+      border-radius:7px;padding:.4rem .62rem;font-size:.86rem;cursor:pointer;transition:.16s
     }
-    .cat-btn:hover,.cat-btn.on{background:rgba(0,229,255,.1);border-color:rgba(0,229,255,.35);color:var(--neon);font-weight:600}
+    .cat-btn:hover,.cat-btn.on,.cell-btn:hover,.cell-btn.on{
+      background:rgba(0,229,255,.1);border-color:rgba(0,229,255,.35);color:var(--neon);font-weight:600
+    }
     .price-inputs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-    .price-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+    .price-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}
     .chip-p{
       background:rgba(4,7,14,.7);border:1px solid var(--line);color:var(--ice);
-      border-radius:6px;padding:.24rem .5rem;font-size:.76rem;cursor:pointer
+      border-radius:6px;padding:.24rem .48rem;font-size:.75rem;cursor:pointer
     }
     .chip-p:hover{border-color:var(--neon);color:var(--neon)}
 
-    .result-info{font-size:.88rem;color:var(--mut);margin-bottom:.9rem;display:flex;justify-content:space-between;align-items:center}
+    .result-info{font-size:.88rem;color:var(--mut);margin-bottom:.9rem}
     .grid{display:grid;gap:1.1rem;grid-template-columns:repeat(3,1fr)}
     .card{
       background:var(--panel);border:1px solid var(--line);border-radius:12px;
@@ -84,7 +92,7 @@
     }
     .card:hover{border-color:var(--neon)}
     .ph{
-      height:150px;border:1px dashed rgba(125,211,252,.32);border-radius:9px;
+      height:145px;border:1px dashed rgba(125,211,252,.32);border-radius:9px;
       background:rgba(4,7,14,.65);display:grid;place-items:center;text-align:center;
       color:var(--ice);font-size:.78rem;overflow:hidden;position:relative;margin-bottom:.75rem;padding:.4rem
     }
@@ -94,10 +102,10 @@
       border:1px solid rgba(251,191,36,.38);padding:.06rem .5rem;border-radius:5px;
       margin-bottom:.35rem;width:fit-content
     }
-    .card h2{font-size:1.15rem;line-height:1.25;margin-bottom:.28rem}
-    .price{color:var(--neon);font-weight:700;font-size:1.05rem;margin-bottom:.35rem}
+    .card h2{font-size:1.14rem;line-height:1.25;margin-bottom:.25rem}
+    .price{color:var(--neon);font-weight:700;font-size:1.02rem;margin-bottom:.35rem}
     .card p{color:#cfd9e6;font-size:.86rem;line-height:1.45;margin-bottom:.9rem}
-    .actions{margin-top:auto;display:flex;flex-direction:column;gap:.4rem}
+    .actions{margin-top:auto}
 
     .aviso{margin-top:2rem;color:var(--mut);font-size:.83rem}
     footer{background:var(--navy);border-top:1px solid var(--line);padding:1.6rem 1.25rem;text-align:center;color:var(--mut);font-size:.88rem}
@@ -106,7 +114,7 @@
     @media(max-width:820px){
       .shop-layout{grid-template-columns:1fr}
       .sidebar{position:static}
-      .cat-list{flex-direction:row;flex-wrap:wrap}
+      .cat-list,.cell-list{flex-direction:row;flex-wrap:wrap}
     }
     @media(max-width:560px){.grid{grid-template-columns:1fr}}
   </style>
@@ -129,33 +137,39 @@
       <div class="top-bar">
         <div>
           <span class="badge">Loja CCC • Afiliados</span>
-          <h1>Drones, Peças, Ferramentas & Campo</h1>
-          <p class="lead">Filtra por categoria ou faixa de preço e abre o link direto do modelo desejado.</p>
+          <h1>Drones, Baterias, Rádios, Solda & Campo</h1>
+          <p class="lead">Escolha a moeda, filtre por categoria, células ou faixa de preço e clique em Comprar.</p>
         </div>
-        <div class="search-inline">
-          <input id="lojaSearch" type="search" placeholder="Pesquisar (ex.: DJI, E99, solda, bateria, cadeira)...">
+        <div class="top-controls">
+          <div class="curr-switch" role="group" aria-label="Moeda">
+            <button type="button" class="curr-btn on" id="btnUsd" onclick="setMoeda('USD')">USD ($)</button>
+            <button type="button" class="curr-btn" id="btnMzn" onclick="setMoeda('MZN')">Metical (MT)</button>
+          </div>
+          <div class="search-inline">
+            <input id="lojaSearch" type="search" placeholder="Pesquisar...">
+          </div>
         </div>
       </div>
 
       <div class="shop-layout">
-        <!-- Barra lateral de filtros (esquerda) -->
         <aside class="sidebar" aria-label="Filtros da loja">
           <div class="side-group">
             <h3>Categorias</h3>
             <div class="cat-list" id="catsBox"></div>
           </div>
 
+          <div class="side-group" id="cellGroup">
+            <h3>Células de bateria</h3>
+            <div class="cell-list" id="cellsBox"></div>
+          </div>
+
           <div class="side-group">
-            <h3>Preço (USD)</h3>
+            <h3>Preço (<span id="priceCurrLabel">USD</span>)</h3>
             <div class="price-inputs">
-              <input id="minPrice" type="number" min="0" step="1" placeholder="Mínimo">
-              <input id="maxPrice" type="number" min="0" step="1" placeholder="Máximo">
+              <input id="minPrice" type="number" min="0" step="any" placeholder="Mínimo">
+              <input id="maxPrice" type="number" min="0" step="any" placeholder="Máximo">
             </div>
-            <div class="price-chips">
-              <button type="button" class="chip-p" onclick="setPriceRange('', 25)">Até $25</button>
-              <button type="button" class="chip-p" onclick="setPriceRange(25, 100)">$25 – $100</button>
-              <button type="button" class="chip-p" onclick="setPriceRange(100, '')">$100+</button>
-            </div>
+            <div class="price-chips" id="priceChips"></div>
           </div>
 
           <div class="side-group">
@@ -170,14 +184,11 @@
           <button type="button" class="btn btn-sm b2" style="width:100%" onclick="clearFilters()">Limpar filtros</button>
         </aside>
 
-        <!-- Área de produtos -->
         <section>
-          <div class="result-info">
-            <span id="countInfo">A carregar produtos...</span>
-          </div>
+          <div class="result-info"><span id="countInfo"></span></div>
           <div class="grid" id="lojaGrid"></div>
           <p class="aviso">
-            Nota de transparência: os botões redirecionam para links individuais de afiliado (AliExpress). Ao comprar através deles, apoias a CCC sem custo extra.
+            Os links de compra são de afiliado. Os valores em Metical (MT) são estimativas convertidas a partir de USD.
           </p>
         </section>
       </div>
@@ -192,9 +203,58 @@
   <script>
     const $ = id => document.getElementById(id);
     const params = new URLSearchParams(location.search);
+    const taxa = typeof LOJA_TAXA_MZN !== "undefined" ? LOJA_TAXA_MZN : 63.9;
+
+    let moeda = "USD";
     let catAtual = params.get("cat") || "todos";
+    let celulaAtual = "todas";
     let termoAtual = params.get("q") || "";
     $("lojaSearch").value = termoAtual;
+
+    const CELULAS = [
+      ["todas", "Todas"],
+      ["1S", "1S (1 célula)"],
+      ["2S", "2S (2 células)"],
+      ["3S", "3S (3 células)"],
+      ["4S", "4S (4 células)"],
+      ["6S", "6S (6 células)"]
+    ];
+
+    function valorMoeda(usd) {
+      return moeda === "MZN" ? +(usd * taxa).toFixed(2) : usd;
+    }
+
+    function formatarPreco(usd) {
+      if (moeda === "MZN") {
+        return `${Math.round(usd * taxa).toLocaleString("pt-PT")} MT`;
+      }
+      return `$${Number(usd).toFixed(2)}`;
+    }
+
+    function setMoeda(nova) {
+      moeda = nova;
+      $("btnUsd").classList.toggle("on", moeda === "USD");
+      $("btnMzn").classList.toggle("on", moeda === "MZN");
+      $("priceCurrLabel").textContent = moeda === "MZN" ? "MZN" : "USD";
+      renderPriceChips();
+      renderProdutos();
+    }
+
+    function renderPriceChips() {
+      if (moeda === "MZN") {
+        $("priceChips").innerHTML = `
+          <button type="button" class="chip-p" onclick="setPriceRange('', 1600)">Até 1.600 MT</button>
+          <button type="button" class="chip-p" onclick="setPriceRange(1600, 6500)">1.600 – 6.500 MT</button>
+          <button type="button" class="chip-p" onclick="setPriceRange(6500, '')">6.500+ MT</button>
+        `;
+      } else {
+        $("priceChips").innerHTML = `
+          <button type="button" class="chip-p" onclick="setPriceRange('', 25)">Até $25</button>
+          <button type="button" class="chip-p" onclick="setPriceRange(25, 100)">$25 – $100</button>
+          <button type="button" class="chip-p" onclick="setPriceRange(100, '')">$100+</button>
+        `;
+      }
+    }
 
     function renderCats() {
       const cats = typeof LOJA_CATEGORIAS !== "undefined" ? LOJA_CATEGORIAS : [["todos", "Todos"]];
@@ -203,9 +263,25 @@
       ).join("");
     }
 
+    function renderCells() {
+      $("cellsBox").innerHTML = CELULAS.map(([val, label]) =>
+        `<button type="button" class="cell-btn ${celulaAtual === val ? "on" : ""}" onclick="setCell('${val}')">${label}</button>`
+      ).join("");
+    }
+
     function setCat(slug) {
       catAtual = slug;
+      if (slug !== "baterias") celulaAtual = "todas";
       renderCats();
+      renderCells();
+      renderProdutos();
+    }
+
+    function setCell(val) {
+      celulaAtual = val;
+      if (val !== "todas") catAtual = "baterias";
+      renderCats();
+      renderCells();
       renderProdutos();
     }
 
@@ -217,12 +293,14 @@
 
     function clearFilters() {
       catAtual = "todos";
+      celulaAtual = "todas";
       termoAtual = "";
       $("lojaSearch").value = "";
       $("minPrice").value = "";
       $("maxPrice").value = "";
       $("sortSelect").value = "rel";
       renderCats();
+      renderCells();
       renderProdutos();
     }
 
@@ -235,41 +313,40 @@
 
       let lista = base.filter(item => {
         const matchCat = catAtual === "todos" || item.cat === catAtual;
-        const hay = `${item.nome} ${item.desc} ${item.catNome} ${item.cat}`.toLowerCase();
+        const matchCell = celulaAtual === "todas" || item.celulas === celulaAtual;
+        const hay = `${item.nome} ${item.desc} ${item.catNome} ${item.celulas || ""}`.toLowerCase();
         const matchQ = !q || hay.includes(q);
-        const matchMin = min === null || item.precoNum >= min;
-        const matchMax = max === null || item.precoNum <= max;
-        return matchCat && matchQ && matchMin && matchMax;
+        const v = valorMoeda(item.precoUsd);
+        const matchMin = min === null || v >= min;
+        const matchMax = max === null || v <= max;
+        return matchCat && matchCell && matchQ && matchMin && matchMax;
       });
 
-      if (sort === "asc") lista.sort((a, b) => a.precoNum - b.precoNum);
-      if (sort === "desc") lista.sort((a, b) => b.precoNum - a.precoNum);
+      if (sort === "asc") lista.sort((a, b) => a.precoUsd - b.precoUsd);
+      if (sort === "desc") lista.sort((a, b) => b.precoUsd - a.precoUsd);
 
-      $("countInfo").textContent = `${lista.length} produto${lista.length === 1 ? "" : "s"} encontrado${lista.length === 1 ? "" : "s"}`;
+      $("countInfo").textContent = `${lista.length} item${lista.length === 1 ? "" : "ns"}`;
 
       if (!lista.length) {
-        $("lojaGrid").innerHTML = `<p class="lead">Nenhum produto corresponde aos filtros atuais.</p>`;
+        $("lojaGrid").innerHTML = `<p class="lead">Nenhum item encontrado com esses filtros.</p>`;
         return;
       }
 
       $("lojaGrid").innerHTML = lista.map(item => {
-        const temAli = item.aliUrl && !item.aliUrl.startsWith("COLE_LINK_");
+        const href = item.aliUrl && item.aliUrl.trim() ? item.aliUrl.trim() : "#";
+        const attrs = href !== "#" ? `target="_blank" rel="nofollow sponsored noopener"` : `onclick="return false;"`;
         return `
           <article class="card">
             <div class="ph">
               <img src="${item.img}" alt="${item.nome}" onerror="this.remove()">
               <span>${item.img}</span>
             </div>
-            <span class="tag">${item.catNome}</span>
+            <span class="tag">${item.catNome}${item.celulas ? " • " + item.celulas : ""}</span>
             <h2>${item.nome}</h2>
-            <div class="price">${item.preco}</div>
+            <div class="price">${formatarPreco(item.precoUsd)}</div>
             <p>${item.desc}</p>
             <div class="actions">
-              ${
-                temAli
-                  ? `<a class="btn btn-sm b1" href="${item.aliUrl}" target="_blank" rel="nofollow sponsored noopener">Comprar no AliExpress</a>`
-                  : `<span class="btn btn-sm b2" style="opacity:.78;cursor:default">Colocar link: ${item.aliUrl}</span>`
-              }
+              <a class="btn btn-sm b1" style="width:100%" href="${href}" ${attrs}>Comprar</a>
             </div>
           </article>
         `;
@@ -282,6 +359,8 @@
     $("sortSelect").addEventListener("change", renderProdutos);
 
     renderCats();
+    renderCells();
+    renderPriceChips();
     renderProdutos();
   </script>
 </body>
