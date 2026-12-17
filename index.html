@@ -929,17 +929,7 @@ function buildSearchIndex(){
       href:s.href||"#servicos",
       req:s.req||""
     }));
-      items.push({cat:"Loja",title:"Loja de drones e componentes",desc:"Drones e DJI, baterias, hélices e acessórios na página da loja.",keywords:"loja comprar compra drones drone dji baterias bateria helices hélices acessorios acessórios aliexpress amazon componentes",href:"loja.html",cta:"Abrir loja"});
-  if(typeof LOJA_CATEGORIAS!=="undefined"){
-    LOJA_CATEGORIAS.filter(c=>c[0]!=="todos").forEach(c=>items.push({cat:"Loja",title:c[1],desc:`Ver ${c[1]} na loja da CCC.`,keywords:`${c[1]} ${c[0]} loja comprar`,href:`loja.html?cat=${c[0]}`,cta:"Ver na loja"}));
-  }
-  if(typeof LOJA_PRODUTOS!=="undefined"){
-    LOJA_PRODUTOS.forEach(p=>items.push({cat:"Loja",title:p.nome,desc:p.desc,keywords:`${p.nome} ${p.desc} ${p.cat} loja comprar produto`,href:`loja.html?q=${encodeURIComponent(p.nome)}`,cta:"Ver na loja"}));
-  }
 
-  return items;
-  }
-  
   if(typeof COURSES!=="undefined"){
     COURSES.forEach(c=>items.push({
       cat:"Curso",
@@ -965,6 +955,15 @@ function buildSearchIndex(){
     {cat:"Secção",title:"Vídeos da CCC",desc:"Competições, voos na chuva e aulas em escolas.",keywords:"videos youtube provas chuva escola",href:"#videos"},
     {cat:"Secção",title:"Contacto",desc:`E-mail ${EM} e telefone ${PHONE_DISP}.`,keywords:"contacto email telefone ligar cleiton",href:"#contacto"}
   );
+
+  items.push({cat:"Loja",title:"Loja de drones e componentes",desc:"Drones DJI, E99, E88, rádios, óculos FPV, solda, baterias, hélices e acessórios.",keywords:"loja comprar compra drones drone dji e99 e88 s159 p7 max baterias bateria helices hélices solda radio frsky eachine fatshark cadeira aliexpress amazon",href:"loja.html",cta:"Abrir loja"});
+  if(typeof LOJA_CATEGORIAS!=="undefined"){
+    LOJA_CATEGORIAS.filter(c=>c[0]!=="todos").forEach(c=>items.push({cat:"Loja",title:c[1],desc:`Ver ${c[1]} na loja da CCC.`,keywords:`${c[1]} ${c[0]} loja comprar`,href:`loja.html?cat=${c[0]}`,cta:"Ver na loja"}));
+  }
+  if(typeof LOJA_PRODUTOS!=="undefined"){
+    LOJA_PRODUTOS.forEach(p=>items.push({cat:"Loja",title:p.nome,desc:p.desc,keywords:`${p.nome} ${p.desc} ${p.cat} loja comprar produto`,href:`loja.html?q=${encodeURIComponent(p.nome)}`,cta:"Ver na loja"}));
+  }
+
   return items;
 }
 
