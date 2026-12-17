@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loja — CCC Centro de Criação e Controlo</title>
+  <meta name="description" content="Drones, baterias, hélices e acessórios recomendados pela CCC — Centro de Criação e Controlo.">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo-ccc.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#04070e;--navy:#091224;--panel:rgba(11,22,43,.88);
+      --el:#007bff;--neon:#00e5ff;--ice:#7dd3fc;--gold:#fbbf24;
+      --w:#f8fafc;--mut:#b4c2d6;--line:rgba(125,211,252,.22);
+      --ease:cubic-bezier(.16,1,.3,1)
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font:17px/1.65 Inter,system-ui,sans-serif;background:var(--bg);color:var(--w);min-height:100vh;display:flex;flex-direction:column}
+    h1,h2,h3,.hud{font-family:Rajdhani,Inter,sans-serif;letter-spacing:.02em}
+    a{color:var(--neon)}
+    header{position:sticky;top:0;z-index:100;background:rgba(4,7,14,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem;width:100%}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+    .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ice);font:700 .95rem/1.15 Rajdhani,sans-serif}
+    .logo{
+      width:42px;height:42px;border-radius:10px;border:1.5px solid var(--neon);
+      display:grid;place-items:center;overflow:hidden;background:rgba(0,229,255,.06);flex-shrink:0
+    }
+    .logo img{width:100%;height:100%;object-fit:contain;padding:3px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+      padding:.62rem 1.05rem;border-radius:9px;font:600 .9rem Inter,sans-serif;
+      cursor:pointer;border:1px solid transparent;text-decoration:none;transition:.2s var(--ease)
+    }
+    .btn-sm{padding:.5rem .85rem;font-size:.86rem}
+    .b1{background:var(--el);color:#fff}
+    .b1:hover{background:#1b88ff}
+    .b2{background:rgba(10,19,38,.78);border-color:var(--line);color:var(--w)}
+    .b2:hover{border-color:var(--neon);color:var(--neon)}
+    main{flex:1;padding:2.5rem 0 4rem}
+    .head-box{margin-bottom:1.6rem}
+    .badge{
+      display:inline-block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--neon);border:1px solid rgba(0,229,255,.4);background:rgba(0,229,255,.08);
+      padding:.22rem .75rem;border-radius:999px;margin-bottom:.6rem
+    }
+    h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin-bottom:.45rem}
+    .lead{color:var(--mut);max-width:680px}
+    .controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin:1.4rem 0 1.8rem}
+    .cats{display:flex;gap:.45rem;flex-wrap:wrap}
+    .cat-btn{
+      background:rgba(10,19,38,.85);border:1px solid var(--line);color:var(--ice);
+      border-radius:8px;padding:.45rem .85rem;font-size:.88rem;cursor:pointer;transition:.18s
+    }
+    .cat-btn.on,.cat-btn:hover{border-color:var(--neon);color:var(--neon);background:rgba(0,229,255,.1)}
+    .search-box{min-width:250px;flex:0 1 320px}
+    .search-box input{
+      width:100%;padding:.58rem .85rem;border-radius:9px;border:1px solid var(--line);
+      background:var(--navy);color:var(--w);font:inherit
+    }
+    .grid{display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr)}
+    .card{
+      background:var(--panel);border:1px solid var(--line);border-radius:12px;
+      padding:1.3rem;display:flex;flex-direction:column
+    }
+    .card:hover{border-color:var(--neon)}
+    .ph{
+      height:160px;border:1px dashed rgba(125,211,252,.35);border-radius:10px;
+      background:rgba(4,7,14,.65);display:grid;place-items:center;text-align:center;
+      color:var(--ice);font-size:.84rem;overflow:hidden;position:relative;margin-bottom:.85rem;padding:.5rem
+    }
+    .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .tag{
+      display:inline-block;font-size:.78rem;font-weight:600;color:var(--gold);
+      border:1px solid rgba(251,191,36,.4);padding:.08rem .55rem;border-radius:6px;
+      margin-bottom:.4rem;width:fit-content
+    }
+    .card h2{font-size:1.3rem;margin-bottom:.3rem}
+    .price{color:var(--neon);font-weight:600;font-size:.95rem;margin-bottom:.45rem}
+    .card p{color:#cfd9e6;font-size:.94rem;margin-bottom:1rem}
+    .actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:auto}
+    .aviso{margin-top:2rem;color:var(--mut);font-size:.86rem}
+    footer{background:var(--navy);border-top:1px solid var(--line);padding:1.8rem 1.25rem;text-align:center;color:var(--mut);font-size:.9rem}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){.grid{grid-template-columns:1fr}.search-box{flex:1 1 100%}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand">
+        <span class="logo">
+          <img src="assets/logo-ccc.png" alt="Logótipo CCC" onerror="this.style.display='none'">
+        </span>
+        <span>CCC<br>Centro de Criação e Controlo</span>
+      </a>
+      <a href="index.html" class="btn btn-sm b2">&larr; Voltar ao site</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="head-box">
+        <span class="badge">Loja CCC • Afiliados</span>
+        <h1>Drones, Baterias, Hélices e Acessórios</h1>
+        <p class="lead">Equipamentos e componentes selecionados com acesso direto aos nossos parceiros.</p>
+      </div>
+
+      <div class="controls">
+        <div class="cats" id="catsBox"></div>
+        <div class="search-box">
+          <input id="lojaSearch" type="search" placeholder="Pesquisar (ex.: dji, bateria, hélice)...">
+        </div>
+      </div>
+
+      <div class="grid" id="lojaGrid"></div>
+
+      <p class="aviso">
+        Nota de transparência: os botões de compra redirecionam para plataformas parceiras através de links de afiliado. Ao comprar por eles, apoias a CCC sem custo adicional.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>CCC — Centro de Criação e Controlo • <a href="index.html">Página inicial</a></p>
+  </footer>
+
+  <script src="produtos.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    let catAtual = params.get("cat") || "todos";
+    let termoAtual = params.get("q") || "";
+
+    $("lojaSearch").value = termoAtual;
+
+    function renderCats() {
+      const cats = typeof LOJA_CATEGORIAS !== "undefined"
+        ? LOJA_CATEGORIAS
+        : [["todos", "Todos"], ["drones", "Drones & DJI"], ["baterias", "Baterias"], ["helices", "Hélices"], ["acessorios", "Acessórios"]];
+
+      $("catsBox").innerHTML = cats.map(([slug, nome]) =>
+        `<button type="button" class="cat-btn ${catAtual === slug ? "on" : ""}" onclick="setCat('${slug}')">${nome}</button>`
+      ).join("");
+    }
+
+    function setCat(slug) {
+      catAtual = slug;
+      renderCats();
+      renderProdutos();
+    }
+
+    function renderProdutos() {
+      const listaBase = typeof LOJA_PRODUTOS !== "undefined" ? LOJA_PRODUTOS : [];
+      const q = termoAtual.trim().toLowerCase();
+
+      const filtrados = listaBase.filter(item => {
+        const matchCat = catAtual === "todos" || item.cat === catAtual;
+        const texto = `${item.nome} ${item.desc} ${item.catNome} ${item.cat}`.toLowerCase();
+        const matchQ = !q || texto.includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtrados.length) {
+        $("lojaGrid").innerHTML = `<p class="lead">Nenhum item encontrado para essa pesquisa ou categoria.</p>`;
+        return;
+      }
+
+      $("lojaGrid").innerHTML = filtrados.map(item => {
+        const temAli = item.aliUrl && !item.aliUrl.startsWith("COLE_AQUI_");
+        const temAmz = item.amzUrl && !item.amzUrl.startsWith("COLE_AQUI_");
+        return `
+          <article class="card">
+            <div class="ph">
+              <img src="${item.img}" alt="${item.nome}" onerror="this.remove()">
+              <span>${item.img}</span>
+            </div>
+            <span class="tag">${item.catNome}</span>
+            <h2>${item.nome}</h2>
+            <div class="price">${item.preco}</div>
+            <p>${item.desc}</p>
+            <div class="actions">
+              <a class="btn btn-sm b1" href="${temAli ? item.aliUrl : "#"}" target="_blank" rel="nofollow sponsored noopener">
+                ${temAli ? "Comprar no AliExpress" : "Link AliExpress em breve"}
+              </a>
+              ${temAmz ? `<a class="btn btn-sm b2" href="${item.amzUrl}" target="_blank" rel="nofollow sponsored noopener">Ver na Amazon</a>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    $("lojaSearch").addEventListener("input", e => {
+      termoAtual = e.target.value;
+      renderProdutos();
+    });
+
+    renderCats();
+    renderProdutos();
+  </script>
+</body>
+</html>
