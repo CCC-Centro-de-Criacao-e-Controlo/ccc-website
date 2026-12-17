@@ -840,7 +840,7 @@ function responderGatolasCCC(pergunta){
 
   // Saudações
   if(/^(ol[aá]|oi|bom dia|boa tarde|boa noite|e aí|eai|hey|salve|tudo bem|como v[aâ]is)\b/.test(texto)){
-    return `Olá! Sou o Gatolas, assistente da CCC — Centro de Criação e Controlo. Posso tirar dúvidas sobre cursos, aulas de drones, FPV, manutenção, competições, certificados, ranking, serviços, parcerias ou contactos oficiais.`;
+       return `Olá! Sou o Gatolas, assistente da CCC — Centro de Criação e Controlo. Posso tirar dúvidas sobre cursos, aulas de drones, FPV, manutenção, competições, certificados, ranking, serviços, loja, parcerias ou contactos oficiais.`;
   }
 
   // Contactos e informações institucionais / fundador
@@ -876,10 +876,16 @@ function responderGatolasCCC(pergunta){
     return `A CCC oferece cursos e aulas práticas (incluindo opções personalizadas na CCC ou com deslocação do professor, conforme disponibilidade), abrangendo pilotagem de drones, formação FPV e robótica e STEM com materiais reciclados. Para valores ou inscrições, fale connosco através de ${EM} ou ${PHONE_DISP}.`;
   }
 
-  // Serviços e parcerias
-  if(/\b(servi[cç]o|servi[cç]os|parceir|parceria|parcerias|skyview|aeroview|helena|gis|express|delivery|loja|componente|componentes|comprar)\b/.test(texto)){
-    return `Entre os serviços da CCC estão aulas de pilotagem, aulas personalizadas, filmagens e fotos aéreas, manutenção, certificados e preparação de venda de drones/componentes. Nas parcerias constam SkyView AeroView, Helena Eventos, GIS Monitoring e CCC Express Delivery.`;
+  // Loja CCC (drones, peças, baterias 1S-6S, rádios, óculos, solda e campo)
+  if(/\b(loja|comprar|compra|compras|componente|componentes|dji|mini 2|mini 3|mini 4k|e99|e88|yl19|p7 max|xt606|z906|s159|brushless|gps|r[aá]dio|radiomaster|pocket|frsky|taranis|[oó]culos|eachine|ev800d|fatshark|bateria|baterias|1s|2s|3s|4s|6s|c[eé]lula|c[eé]lulas|h[eé]lice|h[eé]lices|solda|ferro de solda|estanho|fluxo|chave|chaves|cadeira|mochila|mala|moeda|d[oó]lar|usd|metical|mzn|aliexpress)\b/.test(texto)){
+    return `A CCC tem agora a página da Loja (acesse em Serviços → “Drones e componentes” → “Ver loja”, ou pesquise “Loja” na lupa). Lá encontra drones DJI (Mini 2, Mini 3, Mini 4K), modelos iniciantes (E88, E99, YL19), drones brushless/GPS (P7 Max, XT606 Max, Z906, S159), rádios (RadioMaster Pocket, FrSky Taranis), óculos box (Eachine EV800D, FatShark), baterias organizadas por células (1S, 2S, 3S, 4S e 6S), hélices, material de solda/ferramentas e artigos de campo como cadeira dobrável e mochila. Pode filtrar por categoria, faixa de preço e alternar entre USD ($) e Metical (MT).`;
   }
+
+  // Serviços e parcerias
+  if(/\b(servi[cç]o|servi[cç]os|parceir|parceria|parcerias|skyview|aeroview|helena|gis|express|delivery)\b/.test(texto)){
+    return `Entre os serviços da CCC estão aulas de pilotagem, aulas personalizadas, filmagens e fotos aéreas, manutenção, certificados e acesso à Loja CCC de drones e componentes. Nas parcerias constam SkyView AeroView, Helena Eventos, GIS Monitoring e CCC Express Delivery.`;
+  }
+
 
   // Navegação e funcionamento do site
   if(/\b(site|p[aá]gina|navegar|onde fica|sec[cç][aã]o|bot[aã]o|lupa|pesquisar|solicitar|formul[aá]rio|suporte)\b/.test(texto)){
